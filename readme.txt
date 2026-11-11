@@ -1,0 +1,39 @@
+=== Paid Memberships Pro - Legacy Gateways ===
+Contributors: strangerstudios, paidmembershipspro
+Tags: pmpro, paid memberships pro, gateways, paypal, authorize.net, braintree
+Requires at least: 5.2
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.0
+
+Keeps the deprecated payment gateways working after they are removed from Paid Memberships Pro.
+
+== Description ==
+
+Paid Memberships Pro deprecated these gateways and will remove them from the core plugin in version 4.0:
+
+* Authorize.net
+* Braintree
+* CyberSource
+* 2Checkout
+* PayPal Express
+* PayPal Standard
+* PayPal Website Payments Pro
+* PayPal Payflow Pro
+
+Install this plugin to keep taking payments and processing renewals with one of these gateways after you update to Paid Memberships Pro 4.0. The gateways work exactly as they did in Paid Memberships Pro. The IPN, Silent Post, webhook and INS URLs set up at your gateway do not change.
+
+While your version of Paid Memberships Pro still includes these gateways, it uses its own copies and this plugin does nothing.
+
+These gateways only receive security fixes. We recommend moving to a supported gateway. Paid Memberships Pro 3.9 and later include a tool to migrate members from a deprecated gateway on the Payment Settings page.
+
+PayPal is retiring the NVP/SOAP API that PayPal Express, PayPal Website Payments Pro and PayPal Payflow Pro use. Sites using those gateways should move to the PayPal Gateway Add On or another supported gateway.
+
+== Installation ==
+
+1. Upload the `pmpro-legacy-gateways` folder to the `/wp-content/plugins/` directory.
+1. Activate the plugin through the 'Plugins' menu in WordPress.
+
+== Changelog ==
+= 1.0 =
+* Initial release with the Authorize.net, Braintree, CyberSource, 2Checkout, PayPal Express, PayPal Standard, PayPal Website Payments Pro and PayPal Payflow Pro gateways from Paid Memberships Pro 3.9.1.
