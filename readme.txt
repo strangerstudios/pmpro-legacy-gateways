@@ -1,14 +1,18 @@
 === Paid Memberships Pro - Legacy Gateways ===
 Contributors: strangerstudios, paidmembershipspro
-Tags: pmpro, paid memberships pro, gateways, paypal, authorize.net, braintree
+Tags: pmpro, paid memberships pro, gateways, paypal, authorize.net
 Requires at least: 5.2
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0
+License: GPL-2.0+
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Keeps the deprecated payment gateways working after they are removed from Paid Memberships Pro.
 
 == Description ==
+
+This plugin requires Paid Memberships Pro.
 
 Paid Memberships Pro deprecated these gateways and will remove them from the core plugin in version 4.0:
 
@@ -31,8 +35,14 @@ PayPal is retiring the NVP/SOAP API that PayPal Express, PayPal Website Payments
 
 == Installation ==
 
-1. Upload the `pmpro-legacy-gateways` folder to the `/wp-content/plugins/` directory.
+1. Upload the `pmpro-legacy-gateways` directory to the `/wp-content/plugins/` directory of your site.
 1. Activate the plugin through the 'Plugins' menu in WordPress.
+
+== Frequently Asked Questions ==
+
+= I found a bug in the plugin. =
+
+Please post it in the issues section of GitHub and we'll fix it as soon as we can. Thanks for helping. https://github.com/strangerstudios/pmpro-legacy-gateways/issues
 
 == Changelog ==
 = 1.0 =

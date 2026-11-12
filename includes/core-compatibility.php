@@ -102,48 +102,52 @@ pmpro_legacy_gateways_add_before_send_actions();
 
 /*
 	Same thing as pmpro_checkout_level_extend_memberships() but when processed by the ipnhandler for PayPal standard.
+
+	Keeps the name it had in Paid Memberships Pro, which loads it first when it still has it.
 */
-function pmpro_ipnhandler_level_extend_memberships( $level, $user_id ) {
-	global $pmpro_msg, $pmpro_msgt;
+if ( ! function_exists( 'pmpro_ipnhandler_level_extend_memberships' ) ) {
+	function pmpro_ipnhandler_level_extend_memberships( $level, $user_id ) {
+		global $pmpro_msg, $pmpro_msgt;
 
-	// does this level expire? are they an existing user of this level?
-	if ( ! empty( $level ) && ! empty( $level->expiration_number ) && pmpro_hasMembershipLevel( $level->id, $user_id ) ) {
-		// get the current enddate of their membership
-		$user_level = pmpro_getSpecificMembershipLevelForUser( $user_id, $level->id );
+		// does this level expire? are they an existing user of this level?
+		if ( ! empty( $level ) && ! empty( $level->expiration_number ) && pmpro_hasMembershipLevel( $level->id, $user_id ) ) {
+			// get the current enddate of their membership
+			$user_level = pmpro_getSpecificMembershipLevelForUser( $user_id, $level->id );
 
-		// bail if their existing level doesn't have an end date
-		if ( empty( $user_level ) || empty( $user_level->enddate ) ) {
-			return $level;
-		}
-
-		// calculate days left
-		$todays_date = current_time( 'timestamp' );
-		$expiration_date = $user_level->enddate;
-		$time_left = $expiration_date - $todays_date;
-
-		// time left?
-		if ( $time_left > 0 ) {
-			// convert to days and add to the expiration date (assumes expiration was 1 year)
-			$days_left = floor( $time_left / ( 60 * 60 * 24 ) );
-
-			// figure out days based on period
-			if ( $level->expiration_period == 'Day' ) {
-				$total_days = $days_left + $level->expiration_number;
-			} elseif ( $level->expiration_period == 'Week' ) {
-				$total_days = $days_left + $level->expiration_number * 7;
-			} elseif ( $level->expiration_period == 'Month' ) {
-				$total_days = $days_left + $level->expiration_number * 30;
-			} elseif ( $level->expiration_period == 'Year' ) {
-				$total_days = $days_left + $level->expiration_number * 365;
+			// bail if their existing level doesn't have an end date
+			if ( empty( $user_level ) || empty( $user_level->enddate ) ) {
+				return $level;
 			}
 
-			// update number and period
-			$level->expiration_number = $total_days;
-			$level->expiration_period = 'Day';
-		}
-	}
+			// calculate days left
+			$todays_date = current_time( 'timestamp' );
+			$expiration_date = $user_level->enddate;
+			$time_left = $expiration_date - $todays_date;
 
-	return $level;
+			// time left?
+			if ( $time_left > 0 ) {
+				// convert to days and add to the expiration date (assumes expiration was 1 year)
+				$days_left = floor( $time_left / ( 60 * 60 * 24 ) );
+
+				// figure out days based on period
+				if ( $level->expiration_period == 'Day' ) {
+					$total_days = $days_left + $level->expiration_number;
+				} elseif ( $level->expiration_period == 'Week' ) {
+					$total_days = $days_left + $level->expiration_number * 7;
+				} elseif ( $level->expiration_period == 'Month' ) {
+					$total_days = $days_left + $level->expiration_number * 30;
+				} elseif ( $level->expiration_period == 'Year' ) {
+					$total_days = $days_left + $level->expiration_number * 365;
+				}
+
+				// update number and period
+				$level->expiration_number = $total_days;
+				$level->expiration_period = 'Day';
+			}
+		}
+
+		return $level;
+	}
 }
 add_filter( 'pmpro_ipnhandler_level', 'pmpro_ipnhandler_level_extend_memberships', 10, 2 );
 
@@ -262,9 +266,9 @@ function pmpro_legacy_gateways_admin_notices() {
 
 	$gateway = get_option( 'pmpro_gateway' );
 	$level_checks = array(
-		'payflowpro'  => 'pmpro_checkLevelForPayflowCompatibility',
-		'braintree'   => 'pmpro_checkLevelForBraintreeCompatibility',
-		'twocheckout' => 'pmpro_checkLevelForTwoCheckoutCompatibility',
+		'payflowpro'  => 'pmpro_legacy_gateways_check_level_for_payflow',
+		'braintree'   => 'pmpro_legacy_gateways_check_level_for_braintree',
+		'twocheckout' => 'pmpro_legacy_gateways_check_level_for_twocheckout',
 	);
 	if ( ! isset( $level_checks[ $gateway ] ) || ! class_exists( 'PMProGateway_' . $gateway ) ) {
 		return;
@@ -366,13 +370,20 @@ function pmpro_legacy_gateways_check_discount_code_level( $discount_code_level, 
 	return true;
 }
 
-/*
-	Checks if PMPro settings are complete or if there are any errors.
-	
-	Payflow currently does not support:
-	* Trial Amounts > 0.
-*/
-function pmpro_checkLevelForPayflowCompatibility($level = NULL)
+/**
+ * Check whether Payflow supports a level's billing details. Always true when Payflow isn't the current gateway.
+ *
+ * Payflow does not support:
+ * - Trial amounts.
+ *
+ * Copied from pmpro_checkLevelForPayflowCompatibility() in Paid Memberships Pro 3.9.
+ *
+ * @since 1.0
+ *
+ * @param object|int|null $level The level or level ID, or null to check every level.
+ * @return bool
+ */
+function pmpro_legacy_gateways_check_level_for_payflow($level = NULL)
 {
 	$gateway = get_option( "pmpro_gateway");
 	if($gateway == "payflowpro")
@@ -388,7 +399,7 @@ function pmpro_checkLevelForPayflowCompatibility($level = NULL)
 			{
 				foreach($levels as $level)
 				{					
-					if(!pmpro_checkLevelForPayflowCompatibility($level))
+					if(!pmpro_legacy_gateways_check_level_for_payflow($level))
 						return false;
 				}
 			}
@@ -410,15 +421,22 @@ function pmpro_checkLevelForPayflowCompatibility($level = NULL)
 	return true;
 }
 
-/*
-	Checks if PMPro settings are complete or if there are any errors.
-	
-	Braintree currently does not support:
-	* Trial Amounts > 0.
-	* Daily or Weekly billing periods.
-	* Also check that a plan has been created at Braintree
-*/
-function pmpro_checkLevelForBraintreeCompatibility($level = NULL)
+/**
+ * Check whether Braintree supports a level's billing details. Always true when Braintree isn't the current gateway.
+ *
+ * Braintree does not support:
+ * - Trial amounts.
+ * - Daily or weekly billing periods.
+ * Recurring levels also need a plan at Braintree.
+ *
+ * Copied from pmpro_checkLevelForBraintreeCompatibility() in Paid Memberships Pro 3.9.
+ *
+ * @since 1.0
+ *
+ * @param object|int|null $level The level or level ID, or null to check every level.
+ * @return bool
+ */
+function pmpro_legacy_gateways_check_level_for_braintree($level = NULL)
 {
 	$gateway = get_option( "pmpro_gateway");
 	if($gateway == "braintree")
@@ -434,7 +452,7 @@ function pmpro_checkLevelForBraintreeCompatibility($level = NULL)
 			{
 				foreach($levels as $level)
 				{
-					if(!pmpro_checkLevelForBraintreeCompatibility($level))
+					if(!pmpro_legacy_gateways_check_level_for_braintree($level))
 						return false;
 				}
 			}
@@ -451,7 +469,7 @@ function pmpro_checkLevelForBraintreeCompatibility($level = NULL)
 			{
 				return false;
 			}
-			
+		
 			//check for plan
 			if(pmpro_isLevelRecurring($level) && class_exists('PMProGateway_braintree')) {
 				if(!PMProGateway_braintree::checkLevelForPlan($level->id))
@@ -463,13 +481,20 @@ function pmpro_checkLevelForBraintreeCompatibility($level = NULL)
 	return true;
 }
 
-/*
-	Checks if PMPro settings are complete or if there are any errors.
-	
-	2Checkout currently does not support:
-	* Trial amounts less than or greater than the absolute value of amonthly recurring amount.
-*/
-function pmpro_checkLevelForTwoCheckoutCompatibility($level = NULL)
+/**
+ * Check whether 2Checkout supports a level's billing details. Always true when 2Checkout isn't the current gateway.
+ *
+ * 2Checkout does not support:
+ * - Custom trials.
+ *
+ * Copied from pmpro_checkLevelForTwoCheckoutCompatibility() in Paid Memberships Pro 3.9.
+ *
+ * @since 1.0
+ *
+ * @param object|int|null $level The level or level ID, or null to check every level.
+ * @return bool
+ */
+function pmpro_legacy_gateways_check_level_for_twocheckout($level = NULL)
 {
 	$gateway = get_option( "pmpro_gateway");
 	if($gateway == "twocheckout")
@@ -485,7 +510,7 @@ function pmpro_checkLevelForTwoCheckoutCompatibility($level = NULL)
 			{
 				foreach($levels as $level)
 				{					
-					if(!pmpro_checkLevelForTwoCheckoutCompatibility($level))
+					if(!pmpro_legacy_gateways_check_level_for_twocheckout($level))
 						return false;
 				}
 			}
