@@ -71,10 +71,17 @@ function pmpro_legacy_gateways_load() {
 	// Load the same gateways Paid Memberships Pro did: any the site has used, plus the current gateway.
 	$gateways_in_use   = pmpro_get_undeprecated_gateways();
 	$gateways_in_use[] = get_option( 'pmpro_gateway' );
+	$loaded_gateways   = array();
 	foreach ( pmpro_legacy_gateways_get_gateways() as $gateway ) {
 		if ( in_array( $gateway, $gateways_in_use, true ) && ! class_exists( 'PMProGateway_' . $gateway ) ) {
 			require_once PMPRO_LEGACY_GATEWAYS_DIR . '/classes/gateways/class.pmprogateway_' . $gateway . '.php';
+			$loaded_gateways[] = $gateway;
 		}
+	}
+
+	// Paid Memberships Pro no longer has these gateways, so add the rest of the code they need.
+	if ( ! empty( $loaded_gateways ) ) {
+		require_once PMPRO_LEGACY_GATEWAYS_DIR . '/includes/core-compatibility.php';
 	}
 
 	// Keep the same URLs for the IPN, Silent Post, webhook and INS handlers set up at the gateways.

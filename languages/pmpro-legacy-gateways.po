@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-12T14:21:30+00:00\n"
+"POT-Creation-Date: 2026-11-12T15:31:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pmpro-legacy-gateways\n"
@@ -851,6 +851,76 @@ msgstr ""
 
 #: classes/gateways/class.pmprogateway_twocheckout.php:212
 msgid "Check Out with 2Checkout"
+msgstr ""
+
+#: includes/core-compatibility.php:162
+msgid "Authorize.net Silent Post Debug Mode"
+msgstr ""
+
+#: includes/core-compatibility.php:165
+msgid "Braintree Webhook Debug Mode"
+msgstr ""
+
+#: includes/core-compatibility.php:168
+#: includes/core-compatibility.php:171
+#: includes/core-compatibility.php:174
+msgid "PayPal IPN Debug Mode"
+msgstr ""
+
+#: includes/core-compatibility.php:177
+msgid "2Checkout INS Debug Mode"
+msgstr ""
+
+#: includes/core-compatibility.php:235
+msgid "Enabled (via Add On)"
+msgstr ""
+
+#: includes/core-compatibility.php:235
+msgid "Not Supported"
+msgstr ""
+
+#: includes/core-compatibility.php:273
+msgid "Payflow does not support trial amounts."
+msgstr ""
+
+#: includes/core-compatibility.php:274
+msgid "Braintree does not support trial amounts or daily and weekly billing periods, and each recurring level needs a matching plan at Braintree."
+msgstr ""
+
+#: includes/core-compatibility.php:275
+msgid "2Checkout does not support custom trials."
+msgstr ""
+
+#. translators: 1: list of level names, 2: why the gateway doesn't support them
+#: includes/core-compatibility.php:288
+#, php-format
+msgid "These membership levels won't work with your gateway: %1$s. %2$s"
+msgstr ""
+
+#: includes/core-compatibility.php:290
+msgid "Please edit your levels"
+msgstr ""
+
+#. translators: 1: list of discount codes, 2: why the gateway doesn't support them
+#: includes/core-compatibility.php:307
+#, php-format
+msgid "These discount codes won't work with your gateway: %1$s. %2$s"
+msgstr ""
+
+#: includes/core-compatibility.php:309
+msgid "Please edit your discount codes"
+msgstr ""
+
+#. translators: 1: gateway name, 2: PHP extension
+#: includes/core-compatibility.php:319
+#, php-format
+msgid "The %1$s gateway depends on the %2$s PHP extension. Please enable it, or ask your hosting provider to enable it."
+msgstr ""
+
+#. translators: 1: the first five names, 2: how many more there are
+#: includes/core-compatibility.php:345
+#, php-format
+msgid "%1$s and %2$d more"
 msgstr ""
 
 #: includes/lib/Twocheckout/Twocheckout/TwocheckoutCharge.php:15
