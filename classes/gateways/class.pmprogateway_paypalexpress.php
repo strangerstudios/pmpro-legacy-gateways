@@ -69,7 +69,7 @@
 		static function pmpro_gateways($gateways)
 		{
 			if(empty($gateways['paypalexpress']))
-				$gateways['paypalexpress'] = __('PayPal Express', 'paid-memberships-pro' );
+				$gateways['paypalexpress'] = __('PayPal Express', 'pmpro-legacy-gateways' );
 
 			return $gateways;
 		}
@@ -82,7 +82,7 @@
 		 * @return string
 		 */
 		public static function get_description_for_gateway_settings() {
-			return esc_html__( 'With PayPal, members can pay with their PayPal balance, credit/debit cards, linked bank accounts, or local payment methods. PayPal is accepted worldwide and offers multi-currency support for 200+ markets and 25+ currencies.', 'paid-memberships-pro' );
+			return esc_html__( 'With PayPal, members can pay with their PayPal balance, credit/debit cards, linked bank accounts, or local payment methods. PayPal is accepted worldwide and offers multi-currency support for 200+ markets and 25+ currencies.', 'pmpro-legacy-gateways' );
 		}
 
 		/**
@@ -161,7 +161,7 @@
 		<tr class="pmpro_settings_divider gateway gateway_paypalwpp gateway_paypalexpress gateway_paypalstandard" <?php if($gateway != "paypalwpp" && $gateway != "paypalexpress" && $gateway != "paypalstandard") { ?>style="display: none;"<?php } ?>>
 			<td colspan="2">
 				<hr />
-				<h2 class="title"><?php esc_html_e( 'PayPal Settings', 'paid-memberships-pro' ); ?></h2>
+				<h2 class="title"><?php esc_html_e( 'PayPal Settings', 'pmpro-legacy-gateways' ); ?></h2>
 			</td>
 		</tr>
 		<tr class="gateway gateway_paypalstandard" <?php if($gateway != "paypalstandard") { ?>style="display: none;"<?php } ?>>
@@ -176,7 +176,7 @@
 								'title' => array(),
 							),
 						);
-						echo sprintf( wp_kses( __( 'Note: the PayPal Standard gateway has been deprecated. Please switch to using <a href="%s" target="_blank">PayPal Express</a>.', 'paid-memberships-pro' ), $allowed_message_html ), 'https://www.paidmembershipspro.com/gateway/paypal-express/enable-express-checkout/?utm_source=plugin&utm_medium=pmpro-paymentsettings&utm_campaign=documentation&utm_content=enable-express-checkout' );
+						echo sprintf( wp_kses( __( 'Note: the PayPal Standard gateway has been deprecated. Please switch to using <a href="%s" target="_blank">PayPal Express</a>.', 'pmpro-legacy-gateways' ), $allowed_message_html ), 'https://www.paidmembershipspro.com/gateway/paypal-express/enable-express-checkout/?utm_source=plugin&utm_medium=pmpro-paymentsettings&utm_campaign=documentation&utm_content=enable-express-checkout' );
 					?>
 					</p>
 				</div>
@@ -184,7 +184,7 @@
 		</tr>
 		<tr class="gateway gateway_paypalwpp gateway_paypalexpress gateway_paypalstandard" <?php if($gateway != "paypalwpp" && $gateway != "paypalexpress" && $gateway != "paypalstandard") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="gateway_email"><?php esc_html_e('Gateway Account Email', 'paid-memberships-pro' );?></label>
+				<label for="gateway_email"><?php esc_html_e('Gateway Account Email', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<input type="text" id="gateway_email" name="gateway_email" value="<?php echo esc_attr($values['gateway_email'])?>" class="regular-text code" />
@@ -192,7 +192,7 @@
 		</tr>
 		<tr class="gateway gateway_paypalwpp gateway_paypalexpress" <?php if($gateway != "paypalwpp" && $gateway != "paypalexpress") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="apiusername"><?php esc_html_e('API Username', 'paid-memberships-pro' );?></label>
+				<label for="apiusername"><?php esc_html_e('API Username', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<input type="text" id="apiusername" name="apiusername" value="<?php echo esc_attr($values['apiusername'])?>" class="regular-text code" />
@@ -200,7 +200,7 @@
 		</tr>
 		<tr class="gateway gateway_paypalwpp gateway_paypalexpress" <?php if($gateway != "paypalwpp" && $gateway != "paypalexpress") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="apipassword"><?php esc_html_e('API Password', 'paid-memberships-pro' );?></label>
+				<label for="apipassword"><?php esc_html_e('API Password', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<input type="text" id="apipassword" name="apipassword" value="<?php echo esc_attr($values['apipassword'])?>" autocomplete="off" class="regular-text code pmpro-admin-secure-key" />
@@ -208,7 +208,7 @@
 		</tr>
 		<tr class="gateway gateway_paypalwpp gateway_paypalexpress" <?php if($gateway != "paypalwpp" && $gateway != "paypalexpress") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="apisignature"><?php esc_html_e('API Signature', 'paid-memberships-pro' );?></label>
+				<label for="apisignature"><?php esc_html_e('API Signature', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<input type="text" id="apisignature" name="apisignature" value="<?php echo esc_attr($values['apisignature'])?>" class="regular-text code" />
@@ -216,21 +216,21 @@
 		</tr>
 		<tr class="gateway gateway_paypalwpp gateway_paypalexpress" <?php if($gateway != "paypalwpp" && $gateway != "paypalexpress") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="paypalexpress_skip_confirmation"><?php esc_html_e('Confirmation Step', 'paid-memberships-pro' );?></label>
+				<label for="paypalexpress_skip_confirmation"><?php esc_html_e('Confirmation Step', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<select id="paypalexpress_skip_confirmation" name="paypalexpress_skip_confirmation">
-					<option value="0" <?php selected(get_option('pmpro_paypalexpress_skip_confirmation'), 0);?>><?php esc_html_e( 'Require an extra confirmation after users return from PayPal.', 'paid-memberships-pro' ) ?></option>
-					<option value="1" <?php selected(get_option('pmpro_paypalexpress_skip_confirmation'), 1);?>><?php esc_html_e( 'Skip the extra confirmation after users return from PayPal.', 'paid-memberships-pro' ) ?></option>
+					<option value="0" <?php selected(get_option('pmpro_paypalexpress_skip_confirmation'), 0);?>><?php esc_html_e( 'Require an extra confirmation after users return from PayPal.', 'pmpro-legacy-gateways' ) ?></option>
+					<option value="1" <?php selected(get_option('pmpro_paypalexpress_skip_confirmation'), 1);?>><?php esc_html_e( 'Skip the extra confirmation after users return from PayPal.', 'pmpro-legacy-gateways' ) ?></option>
 				</select>
 			</td>
 		</tr>
 		<tr class="gateway gateway_paypalwpp gateway_paypalexpress gateway_paypalstandard" <?php if($gateway != "paypalwpp" && $gateway != "paypalexpress" && $gateway != "paypalstandard") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label><?php esc_html_e('IPN Handler URL', 'paid-memberships-pro' );?></label>
+				<label><?php esc_html_e('IPN Handler URL', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
-				<p class="description"><?php esc_html_e('To fully integrate with PayPal, be sure to set your IPN Handler URL to ', 'paid-memberships-pro' );?></p>
+				<p class="description"><?php esc_html_e('To fully integrate with PayPal, be sure to set your IPN Handler URL to ', 'pmpro-legacy-gateways' );?></p>
 				<p><code><?php echo esc_html( add_query_arg( 'action', 'ipnhandler', admin_url('admin-ajax.php') ) );?></code></p>
 			</td>
 		</tr>
@@ -251,57 +251,57 @@
 				<?php
 					printf(
 						/* translators: %s: URL to the PayPal Express gateway documentation. */
-						esc_html__( 'For detailed setup instructions, please visit our %s.', 'paid-memberships-pro' ),
-						'<a href="https://www.paidmembershipspro.com/gateway/paypal-express/?utm_source=plugin&utm_medium=pmpro-paymentsettings&utm_campaign=documentation&utm_content=paypal-express-documentation" target="_blank">' . esc_html__( 'PayPal Express documentation', 'paid-memberships-pro' ) . '</a>'
+						esc_html__( 'For detailed setup instructions, please visit our %s.', 'pmpro-legacy-gateways' ),
+						'<a href="https://www.paidmembershipspro.com/gateway/paypal-express/?utm_source=plugin&utm_medium=pmpro-paymentsettings&utm_campaign=documentation&utm_content=paypal-express-documentation" target="_blank">' . esc_html__( 'PayPal Express documentation', 'pmpro-legacy-gateways' ) . '</a>'
 					);
 				?>
 			</p>
 			<?php
 			pmpro_build_settings_section( array(
 				'id'     => 'pmpro_paypalexpress',
-				'title'  => __( 'Settings', 'paid-memberships-pro' ),
+				'title'  => __( 'Settings', 'pmpro-legacy-gateways' ),
 				'fields' => array(
 					array(
 						'name'  => 'gateway_email',
-						'label' => __( 'Gateway Account Email', 'paid-memberships-pro' ),
+						'label' => __( 'Gateway Account Email', 'pmpro-legacy-gateways' ),
 						'type'  => 'text',
 						'class' => 'regular-text code',
 					),
 					array(
 						'name'  => 'apiusername',
-						'label' => __( 'API Username', 'paid-memberships-pro' ),
+						'label' => __( 'API Username', 'pmpro-legacy-gateways' ),
 						'type'  => 'text',
 						'class' => 'regular-text code',
 					),
 					array(
 						'name'  => 'apipassword',
-						'label' => __( 'API Password', 'paid-memberships-pro' ),
+						'label' => __( 'API Password', 'pmpro-legacy-gateways' ),
 						'type'  => 'secure_key',
 					),
 					array(
 						'name'  => 'apisignature',
-						'label' => __( 'API Signature', 'paid-memberships-pro' ),
+						'label' => __( 'API Signature', 'pmpro-legacy-gateways' ),
 						'type'  => 'text',
 						'class' => 'regular-text code',
 					),
 					array(
 						'name'    => 'paypalexpress_skip_confirmation',
-						'label'   => __( 'Confirmation Step', 'paid-memberships-pro' ),
+						'label'   => __( 'Confirmation Step', 'pmpro-legacy-gateways' ),
 						'type'    => 'select',
 						'options' => array(
-							0 => __( 'Require an extra confirmation after users return from PayPal.', 'paid-memberships-pro' ),
-							1 => __( 'Skip the extra confirmation after users return from PayPal.', 'paid-memberships-pro' ),
+							0 => __( 'Require an extra confirmation after users return from PayPal.', 'pmpro-legacy-gateways' ),
+							1 => __( 'Skip the extra confirmation after users return from PayPal.', 'pmpro-legacy-gateways' ),
 						),
 					),
 					array(
-						'label'   => __( 'IPN Handler URL', 'paid-memberships-pro' ),
+						'label'   => __( 'IPN Handler URL', 'pmpro-legacy-gateways' ),
 						'type'    => 'html',
 						'content' => function() {
 							?>
 							<p><code><?php echo esc_html( add_query_arg( 'action', 'ipnhandler', admin_url( 'admin-ajax.php' ) ) ); ?></code></p>
 							<p class="description">
-								<?php esc_html_e( 'You must set up this IPN (Instant Payment Notification) URL in your PayPal account to fully integrate with PayPal Express.', 'paid-memberships-pro' ); ?>
-								<a href="https://www.paidmembershipspro.com/setting-ipn-urls-paypal/?utm_source=plugin&utm_medium=pmpro-paymentsettings&utm_campaign=blog&utm_content=set-up-paypal-ipn" target="_blank"><?php esc_html_e( 'Read the documentation on setting up your PayPal IPN', 'paid-memberships-pro' ); ?></a>
+								<?php esc_html_e( 'You must set up this IPN (Instant Payment Notification) URL in your PayPal account to fully integrate with PayPal Express.', 'pmpro-legacy-gateways' ); ?>
+								<a href="https://www.paidmembershipspro.com/setting-ipn-urls-paypal/?utm_source=plugin&utm_medium=pmpro-paymentsettings&utm_campaign=blog&utm_content=set-up-paypal-ipn" target="_blank"><?php esc_html_e( 'Read the documentation on setting up your PayPal IPN', 'pmpro-legacy-gateways' ); ?></a>
 							</p>
 							<?php
 						},
@@ -476,11 +476,11 @@
 					}
 					else
 					{
-						$pmpro_msg = __("The PayPal Token was lost.", 'paid-memberships-pro' );
+						$pmpro_msg = __("The PayPal Token was lost.", 'pmpro-legacy-gateways' );
 						$pmpro_msgt = "pmpro_error";
 					}
 				}else{
-					$pmpro_msg = __("Checkout was already processed.", 'paid-memberships-pro' );
+					$pmpro_msg = __("Checkout was already processed.", 'pmpro-legacy-gateways' );
 					$pmpro_msgt = "pmpro_error";
 				}
 			}
@@ -523,7 +523,7 @@
 				}
 				else
 				{
-					$pmpro_msg = __("The PayPal Token was lost.", 'paid-memberships-pro' );
+					$pmpro_msg = __("The PayPal Token was lost.", 'pmpro-legacy-gateways' );
 					$pmpro_msgt = "pmpro_error";
 				}
 			}
@@ -587,13 +587,13 @@
 			// We know that the user had been sent to pay and has re-submitted the chekcout form to confirm.
 			// Make sure the order is in `token` status.
 			if ( $order->status !== 'token' ) {
-				pmpro_setMessage( __("Checkout was already processed.", 'paid-memberships-pro' ), 'pmpro_error' );
+				pmpro_setMessage( __("Checkout was already processed.", 'pmpro-legacy-gateways' ), 'pmpro_error' );
 				return false;
 			}
 
 			// Make sure we still have the PayPal token.
 			if ( empty( $order->paypal_token ) ) {
-				pmpro_setMessage( __( 'The PayPal Token was lost.', 'paid-memberships-pro' ), 'pmpro_error' );
+				pmpro_setMessage( __( 'The PayPal Token was lost.', 'pmpro-legacy-gateways' ), 'pmpro_error' );
 				return false;
 			}
 
@@ -664,17 +664,17 @@
 					<?php
 						printf(
 							/* translators: %s is the PayPal logo */
-							esc_html__( 'Check Out With %s', 'paid-memberships-pro' ),
+							esc_html__( 'Check Out With %s', 'pmpro-legacy-gateways' ),
 							'<span class="pmpro_btn-submit-checkout-paypal-image"></span>'
 						);
 					?>
-					<span class="screen-reader-text"><?php esc_html_e( 'PayPal', 'paid-memberships-pro' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'PayPal', 'pmpro-legacy-gateways' ); ?></span>
 				</button>
 			</span>
 
 			<span id="pmpro_submit_span" <?php if(($gateway == "paypalexpress" || $gateway == "paypalstandard") && $pmpro_requirebilling) { ?>style="display: none;"<?php } ?>>
 				<input type="hidden" name="submit-checkout" value="1" />
-				<input type="submit" id="pmpro_btn-submit" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_btn pmpro_btn-submit-checkout', 'pmpro_btn-submit-checkout' ) ); ?>" value="<?php if($pmpro_requirebilling) { esc_html_e('Submit and Check Out', 'paid-memberships-pro' ); } else { esc_html_e('Submit and Confirm', 'paid-memberships-pro' );}?>" />
+				<input type="submit" id="pmpro_btn-submit" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_btn pmpro_btn-submit-checkout', 'pmpro_btn-submit-checkout' ) ); ?>" value="<?php if($pmpro_requirebilling) { esc_html_e('Submit and Check Out', 'pmpro-legacy-gateways' ); } else { esc_html_e('Submit and Confirm', 'pmpro-legacy-gateways' );}?>" />
 			</span>
 			<?php
 
@@ -940,10 +940,10 @@
 	
 					// create email
 					$pmproemail = new PMProEmail();
-					$body = '<p>' . __( "There was a potential issue while setting the 'Profile Start Date' for a user's subscription at checkout. PayPal does not allow one to set a Profile Start Date further than 1 year out. Typically, this is not an issue, but sometimes a combination of custom code or add ons for PMPro (e.g. the Prorating or Auto-renewal Checkbox add ons) will try to set a Profile Start Date out past 1 year in order to respect an existing user's original expiration date before they checked out. The user's information is below. PMPro has allowed the checkout and simply restricted the Profile Start Date to 1 year out with a possible additional free Trial of up to 1 year. You should double check this information to determine if maybe the user has overpaid or otherwise needs to be addressed. If you get many of these emails, you should consider adjusting your custom code to avoid these situations.", 'paid-memberships-pro' ) . '</p>';
-					$body .= '<p>' . sprintf( __( 'User: %1$s<br />Email: %2$s<br />Membership Level: %3$s<br />Order #: %4$s<br />Original Profile Start Date: %5$s<br />Adjusted Profile Start Date: %6$s<br />Trial Period: %7$s<br />Trial Frequency: %8$s<br />', 'paid-memberships-pro' ), $order->user->user_nicename, $order->user->user_email, $level->name, $order->code, $original_start_date , $one_year_out_date, $trial_period, $trial_frequency ) . '</p>';
+					$body = '<p>' . __( "There was a potential issue while setting the 'Profile Start Date' for a user's subscription at checkout. PayPal does not allow one to set a Profile Start Date further than 1 year out. Typically, this is not an issue, but sometimes a combination of custom code or add ons for PMPro (e.g. the Prorating or Auto-renewal Checkbox add ons) will try to set a Profile Start Date out past 1 year in order to respect an existing user's original expiration date before they checked out. The user's information is below. PMPro has allowed the checkout and simply restricted the Profile Start Date to 1 year out with a possible additional free Trial of up to 1 year. You should double check this information to determine if maybe the user has overpaid or otherwise needs to be addressed. If you get many of these emails, you should consider adjusting your custom code to avoid these situations.", 'pmpro-legacy-gateways' ) . '</p>';
+					$body .= '<p>' . sprintf( __( 'User: %1$s<br />Email: %2$s<br />Membership Level: %3$s<br />Order #: %4$s<br />Original Profile Start Date: %5$s<br />Adjusted Profile Start Date: %6$s<br />Trial Period: %7$s<br />Trial Frequency: %8$s<br />', 'pmpro-legacy-gateways' ), $order->user->user_nicename, $order->user->user_email, $level->name, $order->code, $original_start_date , $one_year_out_date, $trial_period, $trial_frequency ) . '</p>';
 					$pmproemail->template = 'profile_start_date_limit_check';
-					$pmproemail->subject = sprintf( __( 'Profile Start Date Issue Detected and Fixed at %s', 'paid-memberships-pro' ), get_bloginfo( 'name' ) );
+					$pmproemail->subject = sprintf( __( 'Profile Start Date Issue Detected and Fixed at %s', 'pmpro-legacy-gateways' ), get_bloginfo( 'name' ) );
 					$pmproemail->data = array( 'body' => $body );
 					$pmproemail->sendEmail( get_bloginfo( 'admin_email' ) );
 				}
@@ -1010,8 +1010,8 @@
 					$order->subscription_transaction_id = urldecode($this->httpParsedResponseAr['PROFILEID']);
 
 					$order->errorcode = '';
-					$order->error = __( 'Something went wrong creating plan with PayPal; missing PROFILESTATUS.', 'paid-memberships-pro' );
-					$order->shorterror = __( 'Error creating plan with PayPal.', 'paid-memberships-pro' );
+					$order->error = __( 'Something went wrong creating plan with PayPal; missing PROFILESTATUS.', 'pmpro-legacy-gateways' );
+					$order->shorterror = __( 'Error creating plan with PayPal.', 'pmpro-legacy-gateways' );
 
 					//update order
 					$order->saveOrder();
@@ -1050,7 +1050,7 @@
 				return true;
 			} else {
 				$order->errorcode = $this->httpParsedResponseAr['L_ERRORCODE0'];
-				$order->error = urldecode($this->httpParsedResponseAr['L_LONGMESSAGE0']) . ". " . __("Please contact the site owner or cancel your subscription from within PayPal to make sure you are not charged going forward.", 'paid-memberships-pro' );
+				$order->error = urldecode($this->httpParsedResponseAr['L_LONGMESSAGE0']) . ". " . __("Please contact the site owner or cancel your subscription from within PayPal to make sure you are not charged going forward.", 'pmpro-legacy-gateways' );
 				$order->shorterror = urldecode($this->httpParsedResponseAr['L_SHORTMESSAGE0']);
 
 				return false;
@@ -1110,12 +1110,12 @@
 			$API_Password	= get_option( "pmpro_apipassword" );
 			$API_Signature = get_option( "pmpro_apisignature" );
 			if ( empty( $API_UserName ) || empty( $API_Password ) || empty( $API_Signature ) ) {
-				return __( "PayPal login credentials are not set.", 'paid-memberships-pro' );
+				return __( "PayPal login credentials are not set.", 'pmpro-legacy-gateways' );
 			}
 
 			$subscription_transaction_id = $subscription->get_subscription_transaction_id();
 			if ( empty( $subscription_transaction_id ) ) {
-				return __( 'Subscription transaction ID is empty.', 'paid-memberships-pro' );
+				return __( 'Subscription transaction ID is empty.', 'pmpro-legacy-gateways' );
 			}
 
 			//paypal profile stuff
@@ -1156,7 +1156,7 @@
 				}
 				$subscription->set( $update_array );
 			} else {
-				return __( 'Subscription could not be found.', 'paid-memberships-pro' );
+				return __( 'Subscription could not be found.', 'pmpro-legacy-gateways' );
 			}
 		}
 		
@@ -1368,7 +1368,7 @@
 
 			//need a transaction id
 			if ( empty( $morder->payment_transaction_id ) ) {
-				$morder->error = __( 'This order has no payment transaction ID to refund.', 'paid-memberships-pro' );
+				$morder->error = __( 'This order has no payment transaction ID to refund.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 
@@ -1390,7 +1390,7 @@
 				global $current_user;
 
 				// translators: %1$s is the Transaction ID. %2$s is the user display name that initiated the refund.
-				$morder->add_order_note( sprintf( __('Admin: Order successfully refunded for transaction ID %1$s by %2$s.', 'paid-memberships-pro' ), $transaction_id, $current_user->display_name ) );
+				$morder->add_order_note( sprintf( __('Admin: Order successfully refunded for transaction ID %1$s by %2$s.', 'pmpro-legacy-gateways' ), $transaction_id, $current_user->display_name ) );
 
 				$user = get_user_by( 'id', $morder->user_id );
 				//send an email to the member
@@ -1406,7 +1406,7 @@
 				$morder->error = urldecode( $httpParsedResponseAr['L_LONGMESSAGE0'] );
 
 				// translators: %1$s is the Transaction ID. %2$s is the Gateway Error.
-				$morder->add_order_note( sprintf( __( 'Admin: There was a problem processing a refund for transaction ID %1$s. Gateway Error: %2$s.', 'paid-memberships-pro' ), $transaction_id, $httpParsedResponseAr['L_LONGMESSAGE0'] ) );
+				$morder->add_order_note( sprintf( __( 'Admin: There was a problem processing a refund for transaction ID %1$s. Gateway Error: %2$s.', 'pmpro-legacy-gateways' ), $transaction_id, $httpParsedResponseAr['L_LONGMESSAGE0'] ) );
 			}
 
 			$morder->SaveOrder();

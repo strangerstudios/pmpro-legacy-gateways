@@ -69,7 +69,7 @@ class PMProGateway_authorizenet extends PMProGateway
 	static function pmpro_gateways($gateways)
 	{
 		if(empty($gateways['authorizenet']))
-			$gateways['authorizenet'] = __('Authorize.net', 'paid-memberships-pro' );
+			$gateways['authorizenet'] = __('Authorize.net', 'pmpro-legacy-gateways' );
 
 		return $gateways;
 	}
@@ -121,12 +121,12 @@ class PMProGateway_authorizenet extends PMProGateway
 	<tr class="pmpro_settings_divider gateway gateway_authorizenet" <?php if($gateway != "authorizenet") { ?>style="display: none;"<?php } ?>>
 		<td colspan="2">
 			<hr />
-			<h2 class="title"><?php esc_html_e('Authorize.net Settings', 'paid-memberships-pro' ); ?></h2>
+			<h2 class="title"><?php esc_html_e('Authorize.net Settings', 'pmpro-legacy-gateways' ); ?></h2>
 		</td>
 	</tr>
 	<tr class="gateway gateway_authorizenet" <?php if($gateway != "authorizenet") { ?>style="display: none;"<?php } ?>>
 		<th scope="row" valign="top">
-			<label for="loginname"><?php esc_html_e('API Login ID', 'paid-memberships-pro' );?></label>
+			<label for="loginname"><?php esc_html_e('API Login ID', 'pmpro-legacy-gateways' );?></label>
 		</th>
 		<td>
 			<input type="text" id="loginname" name="loginname" value="<?php echo esc_attr($values['loginname'])?>" class="regular-text code" />
@@ -134,7 +134,7 @@ class PMProGateway_authorizenet extends PMProGateway
 	</tr>
 	<tr class="gateway gateway_authorizenet" <?php if($gateway != "authorizenet") { ?>style="display: none;"<?php } ?>>
 		<th scope="row" valign="top">
-			<label for="transactionkey"><?php esc_html_e('Transaction Key', 'paid-memberships-pro' );?></label>
+			<label for="transactionkey"><?php esc_html_e('Transaction Key', 'pmpro-legacy-gateways' );?></label>
 		</th>
 		<td>
 			<input type="text" id="transactionkey" name="transactionkey" value="<?php echo esc_attr($values['transactionkey'])?>" autocomplete="off" class="regular-text code pmpro-admin-secure-key" />
@@ -157,7 +157,7 @@ class PMProGateway_authorizenet extends PMProGateway
 	?>
 	<tr class="gateway gateway_authorizenet" <?php if($gateway != "authorizenet") { ?>style="display: none;"<?php } ?>>
 		<th scope="row" valign="top">
-			<label for="authnet_silent_post_token"><?php esc_html_e('Silent Post Token', 'paid-memberships-pro' );?></label>
+			<label for="authnet_silent_post_token"><?php esc_html_e('Silent Post Token', 'pmpro-legacy-gateways' );?></label>
 		</th>
 		<td>
 			<input type="text" id="authnet_silent_post_token" name="authnet_silent_post_token"
@@ -165,25 +165,25 @@ class PMProGateway_authorizenet extends PMProGateway
 			       data-initial-token="<?php echo esc_attr( $_pmpro_authnet_token ); ?>"
 			       class="regular-text code" autocomplete="off" />
 			<button type="button" class="button" id="pmpro_authnet_generate_token">
-				<?php esc_html_e('Generate Token', 'paid-memberships-pro' ); ?>
+				<?php esc_html_e('Generate Token', 'pmpro-legacy-gateways' ); ?>
 			</button>
 			<p class="description">
-				<?php esc_html_e('A secret token to authenticate ARB Silent Post requests. When set, the Silent Post URL below will include this token — copy the updated URL into Authorize.net. Leave empty to disable token validation (not recommended).', 'paid-memberships-pro' ); ?>
+				<?php esc_html_e('A secret token to authenticate ARB Silent Post requests. When set, the Silent Post URL below will include this token — copy the updated URL into Authorize.net. Leave empty to disable token validation (not recommended).', 'pmpro-legacy-gateways' ); ?>
 			</p>
 		</td>
 	</tr>
 	<tr class="gateway gateway_authorizenet" <?php if($gateway != "authorizenet") { ?>style="display: none;"<?php } ?>>
 		<th scope="row" valign="top">
-			<label><?php esc_html_e('Silent Post URL', 'paid-memberships-pro' );?></label>
+			<label><?php esc_html_e('Silent Post URL', 'pmpro-legacy-gateways' );?></label>
 		</th>
 		<td>
-			<p><?php esc_html_e('To fully integrate with Authorize.net, be sure to set your Silent Post URL to', 'paid-memberships-pro' ); ?></p>
+			<p><?php esc_html_e('To fully integrate with Authorize.net, be sure to set your Silent Post URL to', 'pmpro-legacy-gateways' ); ?></p>
 			<p><code id="pmpro_authnet_silent_post_url"><?php echo esc_url( $_pmpro_silent_post_url ); ?></code></p>
 			<p class="description" id="pmpro_authnet_silent_post_url_unsaved" style="display:none;">
-				<?php esc_html_e( 'Save settings to get the updated Silent Post URL, then copy it into Authorize.net.', 'paid-memberships-pro' ); ?>
+				<?php esc_html_e( 'Save settings to get the updated Silent Post URL, then copy it into Authorize.net.', 'pmpro-legacy-gateways' ); ?>
 			</p>
 			<p class="description" id="pmpro_authnet_no_token_warning" style="color:#b32d2e;<?php echo ! empty( $_pmpro_authnet_token ) ? 'display:none;' : ''; ?>">
-				<?php esc_html_e('No token is set. Generate a token above to protect this endpoint.', 'paid-memberships-pro' ); ?>
+				<?php esc_html_e('No token is set. Generate a token above to protect this endpoint.', 'pmpro-legacy-gateways' ); ?>
 			</p>
 		</td>
 	</tr>
@@ -211,7 +211,7 @@ class PMProGateway_authorizenet extends PMProGateway
 		tokenInput.addEventListener('input', updateSilentPostUrlState);
 		btn.addEventListener('click', function() {
 			if (!window.crypto || typeof window.crypto.getRandomValues !== 'function') {
-				window.alert('<?php echo esc_js( __( 'Your browser does not support secure token generation. Please enter a token manually.', 'paid-memberships-pro' ) ); ?>');
+				window.alert('<?php echo esc_js( __( 'Your browser does not support secure token generation. Please enter a token manually.', 'pmpro-legacy-gateways' ) ); ?>');
 				tokenInput.focus();
 				return;
 			}
@@ -248,7 +248,7 @@ class PMProGateway_authorizenet extends PMProGateway
 			else
 			{
 				if(empty($order->error))
-					$order->error = __("Unknown error: Authorization failed.", 'paid-memberships-pro' );
+					$order->error = __("Unknown error: Authorization failed.", 'pmpro-legacy-gateways' );
 				return false;
 			}
 		}
@@ -269,13 +269,13 @@ class PMProGateway_authorizenet extends PMProGateway
 						if($this->void($order))
 						{
 							if(!$order->error)
-								$order->error = __("Unknown error: Payment failed.", 'paid-memberships-pro' );
+								$order->error = __("Unknown error: Payment failed.", 'pmpro-legacy-gateways' );
 						}
 						else
 						{
 							if(!$order->error)
-								$order->error = __("Unknown error: Payment failed.", 'paid-memberships-pro' );
-							$order->error .= " " . __("A partial payment was made that we could not void. Please contact the site owner immediately to correct this.", 'paid-memberships-pro' );
+								$order->error = __("Unknown error: Payment failed.", 'pmpro-legacy-gateways' );
+							$order->error .= " " . __("A partial payment was made that we could not void. Please contact the site owner immediately to correct this.", 'pmpro-legacy-gateways' );
 						}
 
 						return false;
@@ -291,7 +291,7 @@ class PMProGateway_authorizenet extends PMProGateway
 			else
 			{
 				if(empty($order->error))
-					$order->error = __("Unknown error: Payment failed.", 'paid-memberships-pro' );
+					$order->error = __("Unknown error: Payment failed.", 'pmpro-legacy-gateways' );
 
 				return false;
 			}
@@ -999,8 +999,8 @@ class PMProGateway_authorizenet extends PMProGateway
 		else
 		{
 			$order->status = "error";
-			$order->error = __("Could not connect to Authorize.net", 'paid-memberships-pro' );
-			$order->shorterror = __("Could not connect to Authorize.net", 'paid-memberships-pro' );
+			$order->error = __("Could not connect to Authorize.net", 'pmpro-legacy-gateways' );
+			$order->shorterror = __("Could not connect to Authorize.net", 'pmpro-legacy-gateways' );
 			return false;
 		}
 	}
@@ -1071,8 +1071,8 @@ class PMProGateway_authorizenet extends PMProGateway
 		else
 		{
 			$order->status = "error";
-			$order->error = __("Could not connect to Authorize.net", 'paid-memberships-pro' );
-			$order->shorterror = __("Could not connect to Authorize.net", 'paid-memberships-pro' );
+			$order->error = __("Could not connect to Authorize.net", 'pmpro-legacy-gateways' );
+			$order->shorterror = __("Could not connect to Authorize.net", 'pmpro-legacy-gateways' );
 		}
 	}
 
@@ -1197,7 +1197,7 @@ class PMProGateway_authorizenet extends PMProGateway
 		$transactionkey  = get_option( 'pmpro_transactionkey' );
 
 		if( empty( $loginname ) || empty( $transactionkey ) ) {
-			return __( 'Authorize.net login credentials are not set.', 'paid-memberships-pro' );
+			return __( 'Authorize.net login credentials are not set.', 'pmpro-legacy-gateways' );
 		}
 
 		$host = get_option( 'pmpro_gateway_environment' ) === 'live' ? 'api.authorize.net' : 'apitest.authorize.net';
@@ -1219,7 +1219,7 @@ class PMProGateway_authorizenet extends PMProGateway
 
 		// Make sure we have a response.
 		if ( ! $response ) {
-			return __( 'Authorize.net connection failure.', 'paid-memberships-pro' );
+			return __( 'Authorize.net connection failure.', 'pmpro-legacy-gateways' );
 		}
 
 		// If the connection and send worked $response holds the return from Authorize.net.
@@ -1228,7 +1228,7 @@ class PMProGateway_authorizenet extends PMProGateway
 
 		// Make sure we have a good result.
 		if ( $resultCode !== 'Ok' && $code !== 'Ok' ) {
-			return __( 'Authorize.net error:', 'paid-memberships-pro' ) . ' ' . esc_html( $text );
+			return __( 'Authorize.net error:', 'pmpro-legacy-gateways' ) . ' ' . esc_html( $text );
 		}
 
 		// We have good data. Update the subscription.

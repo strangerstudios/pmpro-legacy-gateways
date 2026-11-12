@@ -37,7 +37,7 @@
 		static function pmpro_gateways($gateways)
 		{
 			if(empty($gateways['cybersource']))
-				$gateways['cybersource'] = __('CyberSource', 'paid-memberships-pro' );
+				$gateways['cybersource'] = __('CyberSource', 'pmpro-legacy-gateways' );
 			return $gateways;
 		}
 		/**
@@ -81,17 +81,17 @@
 		<tr class="pmpro_settings_divider gateway gateway_cybersource" <?php if($gateway != "cybersource") { ?>style="display: none;"<?php } ?>>
 			<td colspan="2">
 				<hr />
-				<h2 class="title"><?php esc_html_e( 'CyberSource Settings', 'paid-memberships-pro' ); ?></h2>
+				<h2 class="title"><?php esc_html_e( 'CyberSource Settings', 'pmpro-legacy-gateways' ); ?></h2>
 			</td>
 		</tr>
 		<tr class="gateway gateway_cybersource" <?php if($gateway != "cybersource") { ?>style="display: none;"<?php } ?>>
 			<td colspan="2" style="padding: 0px;">
-				<p class="pmpro_message"><?php esc_html_e('Note', 'paid-memberships-pro' );?>:</strong> <?php esc_html_e('This gateway option is in beta. Some functionality may not be available. Please contact Paid Memberships Pro with any issues you run into. <strong>Please be sure to upgrade Paid Memberships Pro to the latest versions when available.</strong>', 'paid-memberships-pro' );?></p>
+				<p class="pmpro_message"><?php esc_html_e('Note', 'pmpro-legacy-gateways' );?>:</strong> <?php esc_html_e('This gateway option is in beta. Some functionality may not be available. Please contact Paid Memberships Pro with any issues you run into. <strong>Please be sure to upgrade Paid Memberships Pro to the latest versions when available.</strong>', 'pmpro-legacy-gateways' );?></p>
 			</td>
 		</tr>
 		<tr class="gateway gateway_cybersource" <?php if($gateway != "cybersource") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="cybersource_merchantid"><?php esc_html_e('Merchant ID', 'paid-memberships-pro' );?></label>
+				<label for="cybersource_merchantid"><?php esc_html_e('Merchant ID', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<input type="text" id="cybersource_merchantid" name="cybersource_merchantid" value="<?php echo esc_attr($values['cybersource_merchantid'])?>" class="regular-text code" />
@@ -99,7 +99,7 @@
 		</tr>
 		<tr class="gateway gateway_cybersource" <?php if($gateway != "cybersource") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="cybersource_securitykey"><?php esc_html_e('Transaction Security Key', 'paid-memberships-pro' );?></label>
+				<label for="cybersource_securitykey"><?php esc_html_e('Transaction Security Key', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<textarea id="cybersource_securitykey" name="cybersource_securitykey" autocomplete="off" rows="3" cols="50" class="large-text code pmpro-admin-secure-key"><?php echo esc_textarea($values['cybersource_securitykey']);?></textarea>
@@ -152,7 +152,7 @@
 				else
 				{
 					if(empty($order->error))
-						$order->error = __("Unknown error: Authorization failed.", 'paid-memberships-pro' );
+						$order->error = __("Unknown error: Authorization failed.", 'pmpro-legacy-gateways' );
 					return false;
 				}
 			}
@@ -200,13 +200,13 @@
 							if($this->void($order))
 							{
 								if(!$order->error)
-									$order->error = __("Unknown error: Payment failed.", 'paid-memberships-pro' );
+									$order->error = __("Unknown error: Payment failed.", 'pmpro-legacy-gateways' );
 							}
 							else
 							{
 								if(!$order->error)
-									$order->error = __("Unknown error: Payment failed.", 'paid-memberships-pro' );
-								$order->error .= " " . __("A partial payment was made that we could not void. Please contact the site owner immediately to correct this.", 'paid-memberships-pro' );
+									$order->error = __("Unknown error: Payment failed.", 'pmpro-legacy-gateways' );
+								$order->error .= " " . __("A partial payment was made that we could not void. Please contact the site owner immediately to correct this.", 'pmpro-legacy-gateways' );
 							}
 							return false;
 						}
@@ -221,7 +221,7 @@
 				else
 				{
 					if(empty($order->error))
-						$order->error = __("Unknown error: Payment failed.", 'paid-memberships-pro' );
+						$order->error = __("Unknown error: Payment failed.", 'pmpro-legacy-gateways' );
 					return false;
 				}
 			}
@@ -314,8 +314,8 @@
 
 			if( empty($request->card->cardType) )
 			{
-				$order->error = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "paid-memberships-pro" );
-				$order->shorterror = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "paid-memberships-pro" );
+				$order->error = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "pmpro-legacy-gateways" );
+				$order->shorterror = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "pmpro-legacy-gateways" );
 				return false;
 			}
 
@@ -341,14 +341,14 @@
 			}
 			catch(Throwable $t)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $t->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $t->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 			catch(Exception $e)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $e->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $e->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 
@@ -393,14 +393,14 @@
 			}
 			catch(Throwable $t)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $t->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $t->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 			catch(Exception $e)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $e->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $e->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 
@@ -478,8 +478,8 @@
 
 			if( empty($request->card->cardType) )
 			{
-				$order->error = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "paid-memberships-pro" );
-				$order->shorterror = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "paid-memberships-pro" );
+				$order->error = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "pmpro-legacy-gateways" );
+				$order->shorterror = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "pmpro-legacy-gateways" );
 				return false;
 			}
 
@@ -503,14 +503,14 @@
 			}
 			catch(Throwable $t)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $t->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $t->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 			catch(Exception $e)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $e->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $e->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 
@@ -676,7 +676,7 @@
 
 			if( empty($request->card->cardType) )
 			{
-				$order->error = __( "The payment gateway doesn't support this credit/debit card type.", "paid-memberships-pro" );
+				$order->error = __( "The payment gateway doesn't support this credit/debit card type.", "pmpro-legacy-gateways" );
 				$order->updateStatus("error");
 				return false;
 			}
@@ -693,14 +693,14 @@
 			}
 			catch(Throwable $t)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $t->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $t->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 			catch(Exception $e)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $e->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $e->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 
@@ -765,8 +765,8 @@
 
 			if( empty($request->card->cardType) )
 			{
-				$order->error = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "paid-memberships-pro" );
-				$order->shorterror = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "paid-memberships-pro" );
+				$order->error = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "pmpro-legacy-gateways" );
+				$order->shorterror = __( "Error validating credit card type. Make sure your credit card number is correct and try again.", "pmpro-legacy-gateways" );
 				return false;
 			}
 
@@ -777,14 +777,14 @@
 			}
 			catch(Throwable $t)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $t->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $t->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 			catch(Exception $e)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $e->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $e->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 
@@ -831,14 +831,14 @@
 			}
 			catch(Throwable $t)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $t->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $t->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 			catch(Exception $e)
 			{
-				$order->error = sprintf( __( 'Error communicating with Cybersource: %', 'paid-memberships-pro' ), $e->getMessage() );
-				$order->shorterror = __( 'Error communicating with Cybersource.', 'paid-memberships-pro' );
+				$order->error = sprintf( __( 'Error communicating with Cybersource: %s', 'pmpro-legacy-gateways' ), $e->getMessage() );
+				$order->shorterror = __( 'Error communicating with Cybersource.', 'pmpro-legacy-gateways' );
 				return false;
 			}
 
@@ -861,70 +861,70 @@
 		function getErrorFromCode($reply)
 		{
 			$error_messages = array(
-				"100" => __( "Successful transaction.", "paid-memberships-pro" ),
-				"101" => __( "The request is missing one or more required fields.", "paid-memberships-pro" ),
-				"102" => __( "One or more fields in the request contains invalid data. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"104" => __( "Duplicate order detected.", "paid-memberships-pro" ),
-				"110" => __( "Only partial amount was approved.", "paid-memberships-pro" ),
-				"150" => __( "Error: General system failure.", "paid-memberships-pro" ),
-				"151" => __( "Error: The request was received but there was a server timeout.", "paid-memberships-pro" ),
-				"152" => __( "Error: The request was received, but a service did not finish running in time. ", "paid-memberships-pro" ),
-				"200" => __( "Address Verification Service (AVS) failure.", "paid-memberships-pro" ),
-				"201" => __( "Authorization failed.", "paid-memberships-pro" ),
-				"202" => __( "Expired card or invalid expiration date.", "paid-memberships-pro" ),
-				"203" => __( "The card was declined.", "paid-memberships-pro" ),
-				"204" => __( "Insufficient funds in the account.", "paid-memberships-pro" ),
-				"205" => __( "Stolen or lost card.", "paid-memberships-pro" ),
-				"207" => __( "Issuing bank unavailable.", "paid-memberships-pro" ),
-				"208" => __( "Inactive card or card not authorized for card-not-present transactions.", "paid-memberships-pro" ),
-				"209" => __( "American Express Card Identification Digits (CID) did not match.", "paid-memberships-pro" ),
-				"210" => __( "The card has reached the credit limit. ", "paid-memberships-pro" ),
-				"211" => __( "Invalid card verification number.", "paid-memberships-pro" ),
-				"221" => __( "The customer matched an entry on the processors negative file. ", "paid-memberships-pro" ),
-				"230" => __( "Card verification (CV) check failed.", "paid-memberships-pro" ),
-				"231" => __( "Invalid account number.", "paid-memberships-pro" ),
-				"232" => __( "The card type is not accepted by the payment processor.", "paid-memberships-pro" ),
-				"233" => __( "General decline by the processor.", "paid-memberships-pro" ),
-				"234" => __( "There is a problem with your CyberSource merchant configuration.", "paid-memberships-pro" ),
-				"235" => __( "The requested amount exceeds the originally authorized amount.", "paid-memberships-pro" ),
-				"236" => __( "Processor failure.", "paid-memberships-pro" ),
-				"237" => __( "The authorization has already been reversed.", "paid-memberships-pro" ),
-				"238" => __( "The authorization has already been captured.", "paid-memberships-pro" ),
-				"239" => __( "The requested transaction amount must match the previous transaction amount.", "paid-memberships-pro" ),
-				"240" => __( "The card type sent is invalid or does not correlate with the credit card number.", "paid-memberships-pro" ),
-				"241" => __( "The referenced request id is invalid for all follow-on transactions.", "paid-memberships-pro" ),
-				"242" => __( "The request ID is invalid.", "paid-memberships-pro" ),
-				"243" => __( "The transaction has already been settled or reversed.", "paid-memberships-pro" ),
-				"246" => __( "The capture or credit is not voidable because the capture or credit information has already been submitted to your processor. Or, you requested a void for a type of transaction that cannot be voided.", "paid-memberships-pro" ),
-				"247" => __( "You requested a credit for a capture that was previously voided.", "paid-memberships-pro" ),
-				"250" => __( "Error: The request was received, but there was a timeout at the payment processor.", "paid-memberships-pro" ),
-				"254" => __( "Stand-alone credits are not allowed with this processor.", "paid-memberships-pro" ),
-				"450" => __( "Apartment number missing or not found. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"451" => __( "Insufficient address information. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"452" => __( "House/Box number not found on street. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"453" => __( "Multiple address matches were found. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"454" => __( "P.O. Box identifier not found or out of range.. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"455" => __( "Route service identifier not found or out of range. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"456" => __( "Street name not found in Postal code. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"457" => __( "Postal code not found in database. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"458" => __( "Unable to verify or correct address. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"459" => __( "Multiple address matches were found (international). Check that your billing address is valid.", "paid-memberships-pro" ),
-				"460" => __( "Address match not found. Check that your billing address is valid.", "paid-memberships-pro" ),
-				"461" => __( "Unsupported character set. Verify the character set that you are using to process transactions.", "paid-memberships-pro" ),
-				"481" => __( "Order has been rejected by Decision Manager.", "paid-memberships-pro" ),
-				"520" => __( "Smart Authorization failed.", "paid-memberships-pro" ),
-				"700" => __( "Your order has been refused.", "paid-memberships-pro" ),
+				"100" => __( "Successful transaction.", "pmpro-legacy-gateways" ),
+				"101" => __( "The request is missing one or more required fields.", "pmpro-legacy-gateways" ),
+				"102" => __( "One or more fields in the request contains invalid data. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"104" => __( "Duplicate order detected.", "pmpro-legacy-gateways" ),
+				"110" => __( "Only partial amount was approved.", "pmpro-legacy-gateways" ),
+				"150" => __( "Error: General system failure.", "pmpro-legacy-gateways" ),
+				"151" => __( "Error: The request was received but there was a server timeout.", "pmpro-legacy-gateways" ),
+				"152" => __( "Error: The request was received, but a service did not finish running in time. ", "pmpro-legacy-gateways" ),
+				"200" => __( "Address Verification Service (AVS) failure.", "pmpro-legacy-gateways" ),
+				"201" => __( "Authorization failed.", "pmpro-legacy-gateways" ),
+				"202" => __( "Expired card or invalid expiration date.", "pmpro-legacy-gateways" ),
+				"203" => __( "The card was declined.", "pmpro-legacy-gateways" ),
+				"204" => __( "Insufficient funds in the account.", "pmpro-legacy-gateways" ),
+				"205" => __( "Stolen or lost card.", "pmpro-legacy-gateways" ),
+				"207" => __( "Issuing bank unavailable.", "pmpro-legacy-gateways" ),
+				"208" => __( "Inactive card or card not authorized for card-not-present transactions.", "pmpro-legacy-gateways" ),
+				"209" => __( "American Express Card Identification Digits (CID) did not match.", "pmpro-legacy-gateways" ),
+				"210" => __( "The card has reached the credit limit. ", "pmpro-legacy-gateways" ),
+				"211" => __( "Invalid card verification number.", "pmpro-legacy-gateways" ),
+				"221" => __( "The customer matched an entry on the processors negative file. ", "pmpro-legacy-gateways" ),
+				"230" => __( "Card verification (CV) check failed.", "pmpro-legacy-gateways" ),
+				"231" => __( "Invalid account number.", "pmpro-legacy-gateways" ),
+				"232" => __( "The card type is not accepted by the payment processor.", "pmpro-legacy-gateways" ),
+				"233" => __( "General decline by the processor.", "pmpro-legacy-gateways" ),
+				"234" => __( "There is a problem with your CyberSource merchant configuration.", "pmpro-legacy-gateways" ),
+				"235" => __( "The requested amount exceeds the originally authorized amount.", "pmpro-legacy-gateways" ),
+				"236" => __( "Processor failure.", "pmpro-legacy-gateways" ),
+				"237" => __( "The authorization has already been reversed.", "pmpro-legacy-gateways" ),
+				"238" => __( "The authorization has already been captured.", "pmpro-legacy-gateways" ),
+				"239" => __( "The requested transaction amount must match the previous transaction amount.", "pmpro-legacy-gateways" ),
+				"240" => __( "The card type sent is invalid or does not correlate with the credit card number.", "pmpro-legacy-gateways" ),
+				"241" => __( "The referenced request id is invalid for all follow-on transactions.", "pmpro-legacy-gateways" ),
+				"242" => __( "The request ID is invalid.", "pmpro-legacy-gateways" ),
+				"243" => __( "The transaction has already been settled or reversed.", "pmpro-legacy-gateways" ),
+				"246" => __( "The capture or credit is not voidable because the capture or credit information has already been submitted to your processor. Or, you requested a void for a type of transaction that cannot be voided.", "pmpro-legacy-gateways" ),
+				"247" => __( "You requested a credit for a capture that was previously voided.", "pmpro-legacy-gateways" ),
+				"250" => __( "Error: The request was received, but there was a timeout at the payment processor.", "pmpro-legacy-gateways" ),
+				"254" => __( "Stand-alone credits are not allowed with this processor.", "pmpro-legacy-gateways" ),
+				"450" => __( "Apartment number missing or not found. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"451" => __( "Insufficient address information. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"452" => __( "House/Box number not found on street. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"453" => __( "Multiple address matches were found. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"454" => __( "P.O. Box identifier not found or out of range.. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"455" => __( "Route service identifier not found or out of range. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"456" => __( "Street name not found in Postal code. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"457" => __( "Postal code not found in database. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"458" => __( "Unable to verify or correct address. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"459" => __( "Multiple address matches were found (international). Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"460" => __( "Address match not found. Check that your billing address is valid.", "pmpro-legacy-gateways" ),
+				"461" => __( "Unsupported character set. Verify the character set that you are using to process transactions.", "pmpro-legacy-gateways" ),
+				"481" => __( "Order has been rejected by Decision Manager.", "pmpro-legacy-gateways" ),
+				"520" => __( "Smart Authorization failed.", "pmpro-legacy-gateways" ),
+				"700" => __( "Your order has been refused.", "pmpro-legacy-gateways" ),
 			);
 
 			if(isset($error_messages[$reply->reasonCode]))
 				$error = $error_messages[$reply->reasonCode];
 			else
-				return __( "Unknown error.", "paid-memberships-pro" );
+				return __( "Unknown error.", "pmpro-legacy-gateways" );
 
 			// list invalid fields from reply
 			if( isset($reply->invalidField) && !empty($reply->invalidField) )
 			{
-				$error .= __( " Invalid fields:", "paid-memberships-pro" );
+				$error .= __( " Invalid fields:", "pmpro-legacy-gateways" );
 				$invalidFields = $reply->invalidField;
 				$invalidFields = str_replace("/", ",", $invalidFields);
 				$invalidFields = str_replace("c:", " ", $invalidFields);

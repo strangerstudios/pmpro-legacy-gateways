@@ -504,7 +504,7 @@
 	
 		$worked = pmpro_cancelMembershipLevel( $morder->membership_level->id, $morder->user->ID, 'inactive' );
 		if( $worked === true ) {
-			//$pmpro_msg = __("Your membership has been cancelled.", 'paid-memberships-pro' );
+			//$pmpro_msg = __("Your membership has been cancelled.", 'pmpro-legacy-gateways' );
 			//$pmpro_msgt = "pmpro_success";
 
 			//send an email to the member
@@ -537,7 +537,7 @@
 
 		$worked = pmpro_changeMembershipLevel( $morder->membership_level->id, $morder->user->ID );
 		if( $worked === true ) {
-			//$pmpro_msg = __("Your membership has been cancelled.", 'paid-memberships-pro' );
+			//$pmpro_msg = __("Your membership has been cancelled.", 'pmpro-legacy-gateways' );
 			//$pmpro_msgt = "pmpro_success";
 
 			//send an email to the member

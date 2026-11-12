@@ -4,7 +4,11 @@ Keeps the 8 deprecated gateways working after Paid Memberships Pro 4.0 removes t
 
 ## How it works
 
-The plugin holds copies of the gateway classes, their libraries, their IPN/Silent Post/webhook/INS handlers and the Braintree JS, copied from core 3.9.1 (`dev` @ 6cd63a5f6). The only edits are file paths: each copy loads the base `PMProGateway` class from core and its own libraries, handlers and JS from this plugin.
+The plugin holds copies of the gateway classes, their libraries, their IPN/Silent Post/webhook/INS handlers and the Braintree JS, copied from core 3.9.1 (`dev` @ 6cd63a5f6). The copies differ from core in three ways:
+
+- File paths: each copy loads the base `PMProGateway` class from core and its own libraries, handlers and JS from this plugin.
+- The text domain is `pmpro-legacy-gateways`.
+- The CyberSource error message fix from core [#3958](https://github.com/strangerstudios/paid-memberships-pro/pull/3958) is included.
 
 On `plugins_loaded`, the plugin:
 
@@ -62,7 +66,6 @@ Keep in core. These are small and harmless without this plugin, and this plugin 
 
 Moving any of these into this plugin would require this plugin to know which core version provides what. If core ever drops one, ship a release of this plugin that adds it first.
 
-## Open decisions
+## Translations
 
-- **Text domain.** The copied files still use `paid-memberships-pro`, so they stay identical to core and use core's translations. Once core 4.0 drops these strings, translations for them disappear. Before 4.0, either switch these files to `pmpro-legacy-gateways` and carry over core's translations, or accept English-only text for these gateways.
-- **Pre-existing bugs copied as-is.** `PMProGateway_cybersource::charge()` calls `sprintf( '...: %' )`, which throws a fatal error on PHP 8 whenever the CyberSource request fails. It does the same in core today. Fix it in core and here together.
+These strings only show on 4.0, when this plugin's copies run. Translations made for core's `paid-memberships-pro` text domain don't carry over, so these gateways show in English until the `pmpro-legacy-gateways` strings are translated. Regenerate `languages/` with the Generate Translations workflow.

@@ -52,7 +52,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 
                         $pmpro_braintree_error = true;
                         $msg                   = - 1;
-                        $msgt                  = sprintf( esc_html__( 'Attempting to load Braintree gateway: %s', 'paid-memberships-pro' ), $exception->getMessage() );
+                        $msgt                  = sprintf( esc_html__( 'Attempting to load Braintree gateway: %s', 'pmpro-legacy-gateways' ), $exception->getMessage() );
                     return false;
                 }
 
@@ -74,7 +74,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 			if ( version_compare( PHP_VERSION, '5.4.45', '<' )) {
 
 				$msg = -1;
-				$msgt = sprintf(esc_html__("The Braintree Gateway requires PHP 5.4.45 or greater. We recommend upgrading to PHP %s or greater. Ask your host to upgrade.", "paid-memberships-pro" ), PMPRO_MIN_PHP_VERSION );
+				$msgt = sprintf(esc_html__("The Braintree Gateway requires PHP 5.4.45 or greater. We recommend upgrading to PHP %s or greater. Ask your host to upgrade.", "pmpro-legacy-gateways" ), PMPRO_MIN_PHP_VERSION );
 
 				pmpro_setMessage( $msgt, "pmpro_error" );
 				return false;
@@ -88,7 +88,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 				    if ( false == $pmpro_braintree_error ) {
 					    $pmpro_braintree_error = true;
 					    $msg                   = - 1;
-					    $msgt                  = sprintf( esc_html__( "The %s gateway depends on the %s PHP extension. Please enable it, or ask your hosting provider to enable it.", 'paid-memberships-pro' ), 'Braintree', $module );
+					    $msgt                  = sprintf( esc_html__( "The %s gateway depends on the %s PHP extension. Please enable it, or ask your hosting provider to enable it.", 'pmpro-legacy-gateways' ), 'Braintree', $module );
 				    }
 
 					//throw error on checkout page
@@ -152,9 +152,9 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 					    $status = $exception->getMessage();
 
 					    if ( !empty( $status)) {
-						    $msgt = sprintf( esc_html__( "Problem loading plans: %s", "paid-memberships-pro" ), $status );
+						    $msgt = sprintf( esc_html__( "Problem loading plans: %s", "pmpro-legacy-gateways" ), $status );
 					    } else {
-					        $msgt = esc_html__( "Problem accessing the Braintree Gateway. Please verify your PMPro Payment Settings (Keys, etc).", "paid-memberships-pro");
+					        $msgt = esc_html__( "Problem accessing the Braintree Gateway. Please verify your PMPro Payment Settings (Keys, etc).", "pmpro-legacy-gateways");
                         }
 				    }
 
@@ -260,7 +260,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		static function pmpro_gateways($gateways)
 		{
 			if(empty($gateways['braintree']))
-				$gateways['braintree'] = esc_html__('Braintree Payments', 'paid-memberships-pro' );
+				$gateways['braintree'] = esc_html__('Braintree Payments', 'pmpro-legacy-gateways' );
 
 			return $gateways;
 		}
@@ -313,12 +313,12 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		<tr class="pmpro_settings_divider gateway gateway_braintree" <?php if($gateway != "braintree") { ?>style="display: none;"<?php } ?>>
 			<td colspan="2">
 				<hr />
-				<h2 class="title"><?php esc_html_e( 'Braintree Settings', 'paid-memberships-pro' ); ?></h2>
+				<h2 class="title"><?php esc_html_e( 'Braintree Settings', 'pmpro-legacy-gateways' ); ?></h2>
 			</td>
 		</tr>
 		<tr class="gateway gateway_braintree" <?php if($gateway != "braintree") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="braintree_merchantid"><?php esc_html_e('Merchant ID', 'paid-memberships-pro' );?></label>
+				<label for="braintree_merchantid"><?php esc_html_e('Merchant ID', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<input type="text" id="braintree_merchantid" name="braintree_merchantid" value="<?php echo esc_attr($values['braintree_merchantid'])?>" class="regular-text code" />
@@ -326,7 +326,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		</tr>
 		<tr class="gateway gateway_braintree" <?php if($gateway != "braintree") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="braintree_publickey"><?php esc_html_e('Public Key', 'paid-memberships-pro' );?></label>
+				<label for="braintree_publickey"><?php esc_html_e('Public Key', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<input type="text" id="braintree_publickey" name="braintree_publickey" value="<?php echo esc_attr($values['braintree_publickey'])?>" class="regular-text code" />
@@ -334,7 +334,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		</tr>
 		<tr class="gateway gateway_braintree" <?php if($gateway != "braintree") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="braintree_privatekey"><?php esc_html_e('Private Key', 'paid-memberships-pro' );?></label>
+				<label for="braintree_privatekey"><?php esc_html_e('Private Key', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<input type="text" id="braintree_privatekey" name="braintree_privatekey" value="<?php echo esc_attr($values['braintree_privatekey'])?>" autocomplete="off" class="regular-text code pmpro-admin-secure-key" />
@@ -342,7 +342,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		</tr>
 		<tr class="gateway gateway_braintree" <?php if($gateway != "braintree") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label for="braintree_encryptionkey"><?php esc_html_e('Client-Side Encryption Key', 'paid-memberships-pro' );?></label>
+				<label for="braintree_encryptionkey"><?php esc_html_e('Client-Side Encryption Key', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
 				<textarea id="braintree_encryptionkey" name="braintree_encryptionkey" autocomplete="off" rows="3" cols="50" class="large-text code pmpro-admin-secure-key"><?php echo esc_textarea($values['braintree_encryptionkey'])?></textarea>
@@ -350,10 +350,10 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		</tr>
 		<tr class="gateway gateway_braintree" <?php if($gateway != "braintree") { ?>style="display: none;"<?php } ?>>
 			<th scope="row" valign="top">
-				<label><?php esc_html_e('Web Hook URL', 'paid-memberships-pro' );?></label>
+				<label><?php esc_html_e('Web Hook URL', 'pmpro-legacy-gateways' );?></label>
 			</th>
 			<td>
-				<p><?php esc_html_e('To fully integrate with Braintree, be sure to set your Web Hook URL to', 'paid-memberships-pro' );?></p>
+				<p><?php esc_html_e('To fully integrate with Braintree, be sure to set your Web Hook URL to', 'pmpro-legacy-gateways' );?></p>
 				<p><code><?php
 						//echo admin_url("admin-ajax.php") . "?action=braintree_webhook";
 						echo esc_url( add_query_arg( 'action', 'braintree_webhook', admin_url( 'admin-ajax.php' ) ) );
@@ -458,7 +458,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 				<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_card' ) ); ?>">
 					<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_card_content' ) ); ?>">
 						<legend class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_legend' ) ); ?>">
-							<h2 class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_heading pmpro_font-large' ) ); ?>"><?php esc_html_e( 'Payment Information', 'paid-memberships-pro' ); ?></h2>
+							<h2 class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_heading pmpro_font-large' ) ); ?>"><?php esc_html_e( 'Payment Information', 'pmpro-legacy-gateways' ); ?></h2>
 						</legend>
 						<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_fields' ) ); ?>">
 							<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_field pmpro_form_field-text pmpro_payment-account-number', 'pmpro_payment-account-number' ) ); ?>">
@@ -486,12 +486,12 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 											});
 									});
 								</script>
-								<label for="AccountNumber" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e('Card Number', 'paid-memberships-pro' );?></label>
+								<label for="AccountNumber" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e('Card Number', 'pmpro-legacy-gateways' );?></label>
 								<input id="AccountNumber" name="AccountNumber" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_input pmpro_form_input-text', 'AccountNumber' ) ); ?>" type="text" value="<?php echo esc_attr($AccountNumber)?>" data-encrypted-name="number" autocomplete="off" />
 							</div>
 							<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_cols-2' ) ); ?>">
 								<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_field pmpro_form_field-select pmpro_payment-expiration', 'pmpro_payment-expiration' ) ); ?>">
-									<label for="ExpirationMonth" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e('Expiration Date', 'paid-memberships-pro' );?></label>
+									<label for="ExpirationMonth" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e('Expiration Date', 'pmpro-legacy-gateways' );?></label>
 									<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_fields-inline' ) ); ?>">
 										<select id="ExpirationMonth" name="ExpirationMonth" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_input pmpro_form_input-select', 'ExpirationMonth' ) ); ?>">
 											<option value="01" <?php if($ExpirationMonth == "01") { ?>selected="selected"<?php } ?>>01</option>
@@ -524,7 +524,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 									$pmpro_show_cvv = apply_filters("pmpro_show_cvv", true);
 									if($pmpro_show_cvv) { ?>
 										<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_field pmpro_form_field-text pmpro_payment-cvv', 'pmpro_payment-cvv' ) ); ?>">
-											<label for="CVV" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e('CVV', 'paid-memberships-pro' );?></label>
+											<label for="CVV" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e('CVV', 'pmpro-legacy-gateways' );?></label>
 											<input id="CVV" name="cvv" type="text" size="4" value="<?php if(!empty( $_REQUEST['CVV'])) { echo esc_attr( sanitize_text_field( wp_unslash( $_REQUEST['CVV'] ) ) ); } // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only. Prefills the checkout form. ?>" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_input pmpro_form_input-text', 'CVV' ) ); ?>" data-encrypted-name="cvv" />
 										</div>
 								<?php } ?>
@@ -532,10 +532,10 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 							<?php if ( $pmpro_show_discount_code ) { ?>
 								<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_cols-2' ) ); ?>">
 									<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_field pmpro_form_field-text pmpro_payment-discount-code', 'pmpro_payment-discount-code' ) ); ?>">
-										<label for="pmpro_discount_code" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e( 'Discount Code', 'paid-memberships-pro' ); ?></label>
+										<label for="pmpro_discount_code" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e( 'Discount Code', 'pmpro-legacy-gateways' ); ?></label>
 										<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_fields-inline' ) ); ?>">
 											<input id="pmpro_discount_code" name="pmpro_discount_code" type="text" value="<?php echo esc_attr( $discount_code ) ?>" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_input pmpro_form_input-text pmpro_alter_price', 'pmpro_discount_code' ) ); ?>" />
-											<input aria-label="<?php esc_html_e( 'Apply discount code', 'paid-memberships-pro' ); ?>" type="button" id="discount_code_button" name="discount_code_button" value="<?php esc_attr_e( 'Apply', 'paid-memberships-pro' ); ?>" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_btn pmpro_btn-submit-discount-code', 'discount_code_button' ) ); ?>" />
+											<input aria-label="<?php esc_html_e( 'Apply discount code', 'pmpro-legacy-gateways' ); ?>" type="button" id="discount_code_button" name="discount_code_button" value="<?php esc_attr_e( 'Apply', 'pmpro-legacy-gateways' ); ?>" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_btn pmpro_btn-submit-discount-code', 'discount_code_button' ) ); ?>" />
 										</div> <!-- end pmpro_form_fields-inline -->
 										<p id="discount_code_message" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_message', 'discount_code_message' ) ); ?>" style="display: none;"></p>
 									</div>
@@ -594,11 +594,11 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 
 					    if ( !self::$is_loaded ) {
 
-					        $order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", "paid-memberships-pro");
+					        $order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", "pmpro-legacy-gateways");
 
                         } else {
 
-						    $order->error = esc_html__( "Unknown error: Initial payment failed.", "paid-memberships-pro" );
+						    $order->error = esc_html__( "Unknown error: Initial payment failed.", "pmpro-legacy-gateways" );
 					    }
                     }
 
@@ -611,7 +611,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		{
 		    if ( ! self::$is_loaded ) {
 
-                $order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", "paid-memberships-pro");
+                $order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", "pmpro-legacy-gateways");
                 return false;
             }
 
@@ -681,7 +681,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 				else
 				{
 					$order->errorcode = true;
-					$order->error = esc_html__("Error during settlement:", 'paid-memberships-pro' ) . " " . $response->message;
+					$order->error = esc_html__("Error during settlement:", 'pmpro-legacy-gateways' ) . " " . $response->message;
 					$order->shorterror = $response->message;
 					return false;
 				}
@@ -690,7 +690,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 			{
 				//$order->status = "error";
 				$order->errorcode = true;
-				$order->error = esc_html__("Error during charge:", 'paid-memberships-pro' ) . " " . $response->message;
+				$order->error = esc_html__("Error during charge:", 'pmpro-legacy-gateways' ) . " " . $response->message;
 				$order->shorterror = $response->message;
 				return false;
 			}
@@ -708,7 +708,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		function getCustomer(&$order, $force = false)
 		{
             if ( ! self::$is_loaded ) {
-	            $order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", 'paid-memberships-pro');
+	            $order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", 'pmpro-legacy-gateways');
 	            return false;
             }
 
@@ -783,7 +783,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 								//update
 								$response = Braintree_Customer::update($customer_id, $update_array);
                             } catch ( Exception $exception ) {
-								$order->error = sprintf( esc_html__("Failed to update customer: %s", 'paid-memberships-pro' ), $exception->getMessage() );
+								$order->error = sprintf( esc_html__("Failed to update customer: %s", 'pmpro-legacy-gateways' ), $exception->getMessage() );
 								$order->shorterror = $order->error;
 								return false;
                             }
@@ -795,7 +795,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 						}
 						else
 						{
-							$order->error = esc_html__("Failed to update customer.", 'paid-memberships-pro' ) . " " . $response->message;
+							$order->error = esc_html__("Failed to update customer.", 'pmpro-legacy-gateways' ) . " " . $response->message;
 							$order->shorterror = $order->error;
 							return false;
 						}
@@ -844,14 +844,14 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 					}
 					else
 					{
-						$order->error = esc_html__("Failed to create customer.", 'paid-memberships-pro' ) . " " . $result->message;
+						$order->error = esc_html__("Failed to create customer.", 'pmpro-legacy-gateways' ) . " " . $result->message;
 						$order->shorterror = $order->error;
 						return false;
 					}
 				}
 				catch (Exception $e)
 				{
-					$order->error = esc_html__("Error creating customer record with Braintree:", 'paid-memberships-pro' ) . $e->getMessage() . " (" . get_class($e) . ")";
+					$order->error = esc_html__("Error creating customer record with Braintree:", 'pmpro-legacy-gateways' ) . $e->getMessage() . " (" . get_class($e) . ")";
 					$order->shorterror = $order->error;
 					return false;
 				}
@@ -882,7 +882,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		function subscribe(&$order)
 		{
 			if ( ! self::$is_loaded ) {
-				$order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", 'paid-memberships-pro');
+				$order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", 'pmpro-legacy-gateways');
 				return false;
 			}
 
@@ -955,7 +955,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 			}
 			catch (Exception $e)
 			{
-				$order->error = sprint( esc_html__("Error subscribing customer to plan with Braintree: %s (%s)", 'paid-memberships-pro' ), $e->getMessage(), get_class($e) );
+				$order->error = sprint( esc_html__("Error subscribing customer to plan with Braintree: %s (%s)", 'pmpro-legacy-gateways' ), $e->getMessage(), get_class($e) );
 				//return error
 				$order->shorterror = $order->error;
 				return false;
@@ -970,7 +970,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 			}
 			else
 			{
-				$order->error = sprintf( esc_html__("Failed to subscribe with Braintree: %s", 'paid-memberships-pro' ),  $result->message );
+				$order->error = sprintf( esc_html__("Failed to subscribe with Braintree: %s", 'pmpro-legacy-gateways' ),  $result->message );
 				$order->shorterror = $result->message;
 				return false;
 			}
@@ -979,7 +979,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		function update(&$order)
 		{
 			if ( ! self::$is_loaded ) {
-				$order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", 'paid-memberships-pro');
+				$order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", 'pmpro-legacy-gateways');
 				return false;
 			}
 
@@ -1006,7 +1006,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		function cancel(&$order)
 		{
 			if ( ! self::$is_loaded ) {
-				$order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", 'paid-memberships-pro');
+				$order->error = esc_html__("Payment error: Please contact the webmaster (braintree-load-error)", 'pmpro-legacy-gateways');
 				return false;
 			}
 
@@ -1041,7 +1041,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 				}
 				catch(Exception $e)
 				{
-					$order->error = sprintf( esc_html__("Could not find the subscription. %s", 'paid-memberships-pro' ),  $e->getMessage() );
+					$order->error = sprintf( esc_html__("Could not find the subscription. %s", 'pmpro-legacy-gateways' ),  $e->getMessage() );
 					$order->shorterror = $order->error;
 					return false;	//no subscription found
 				}
@@ -1052,14 +1052,14 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 				}
 				else
 				{
-					$order->error = sprintf( esc_html__("Could not find the subscription. %s", 'paid-memberships-pro' ), $result->message );
+					$order->error = sprintf( esc_html__("Could not find the subscription. %s", 'pmpro-legacy-gateways' ), $result->message );
 					$order->shorterror = $order->error;
 					return false;	//no subscription found
 				}
 			}
 			else
 			{
-				$order->error = esc_html__("Could not find the subscription.", 'paid-memberships-pro' );
+				$order->error = esc_html__("Could not find the subscription.", 'pmpro-legacy-gateways' );
 				$order->shorterror = $order->error;
 				return false;	//no customer found
 			}
@@ -1105,7 +1105,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 		try {
 			$subscription = Braintree_Subscription::find( $order->subscription_transaction_id );
 		} catch ( Exception $e ) {
-			$order->error      = esc_html__( "Error getting subscription with Braintree:", 'paid-memberships-pro' ) . $e->getMessage();
+			$order->error      = esc_html__( "Error getting subscription with Braintree:", 'pmpro-legacy-gateways' ) . $e->getMessage();
 			$order->shorterror = $order->error;
 			return false;
 		}
@@ -1146,7 +1146,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 	public function update_subscription_info( $subscription ) {
 		// Make sure that we can access the API.
 		if ( ! self::$is_loaded ) {
-			return __( "Cannot access Braintree API.", 'paid-memberships-pro' );
+			return __( "Cannot access Braintree API.", 'pmpro-legacy-gateways' );
 		}
 
 		// Get the subscription from Braintree
@@ -1154,7 +1154,7 @@ use Braintree\WebhookNotification as Braintree_WebhookNotification;
 			$braintree_subscription = Braintree_Subscription::find( $subscription->get_subscription_transaction_id() );
 			$braintree_plan         = $this->getPlanByID( $braintree_subscription->planId );
 		} catch ( Exception $e ) {
-			return __( "Error getting subscription with Braintree:", 'paid-memberships-pro' ) . $e->getMessage();
+			return __( "Error getting subscription with Braintree:", 'pmpro-legacy-gateways' ) . $e->getMessage();
 		}
 
 		if ( ! empty( $braintree_subscription ) ) {

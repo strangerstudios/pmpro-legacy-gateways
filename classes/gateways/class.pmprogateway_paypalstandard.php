@@ -58,7 +58,7 @@
 		static function pmpro_gateways($gateways)
 		{
 			if(empty($gateways['paypalstandard']))
-				$gateways['paypalstandard'] = __('PayPal Standard', 'paid-memberships-pro' );
+				$gateways['paypalstandard'] = __('PayPal Standard', 'pmpro-legacy-gateways' );
 
 			return $gateways;
 		}
@@ -133,7 +133,7 @@
 				<div class="pmpro_section_toggle">
 					<button class="pmpro_section-toggle-button" type="button" aria-expanded="true">
 						<span class="dashicons dashicons-arrow-up-alt2"></span>
-						<?php esc_html_e( 'Settings', 'paid-memberships-pro' ); ?>
+						<?php esc_html_e( 'Settings', 'pmpro-legacy-gateways' ); ?>
 					</button>
 				</div>
 				<div class="pmpro_section_inside">
@@ -151,7 +151,7 @@
 													'title' => array(),
 												),
 											);
-											echo sprintf( wp_kses( __( 'Note: We do not recommend using PayPal Standard. We suggest using PayPal Express, Website Payments Pro (Legacy), or PayPal Pro (Payflow Pro). <a target="_blank" href="%s" title="More information on why can be found here">More information on why can be found here</a>.', 'paid-memberships-pro' ), $allowed_message_html ), 'https://www.paidmembershipspro.com/read-using-paypal-standard-paid-memberships-pro/?utm_source=plugin&utm_medium=pmpro-paymentsettings&utm_campaign=blog&utm_content=read-using-paypal-standard-paid-memberships-pro' );
+											echo sprintf( wp_kses( __( 'Note: We do not recommend using PayPal Standard. We suggest using PayPal Express, Website Payments Pro (Legacy), or PayPal Pro (Payflow Pro). <a target="_blank" href="%s" title="More information on why can be found here">More information on why can be found here</a>.', 'pmpro-legacy-gateways' ), $allowed_message_html ), 'https://www.paidmembershipspro.com/read-using-paypal-standard-paid-memberships-pro/?utm_source=plugin&utm_medium=pmpro-paymentsettings&utm_campaign=blog&utm_content=read-using-paypal-standard-paid-memberships-pro' );
 										?>
 										</p>
 									</div>
@@ -159,7 +159,7 @@
 							</tr>
 							<tr class="gateway gateway_paypalwpp gateway_paypalexpress gateway_paypalstandard">
 								<th scope="row" valign="top">
-									<label for="gateway_email"><?php esc_html_e('Gateway Account Email', 'paid-memberships-pro' );?></label>
+									<label for="gateway_email"><?php esc_html_e('Gateway Account Email', 'pmpro-legacy-gateways' );?></label>
 								</th>
 								<td>
 									<input type="text" id="gateway_email" name="gateway_email" value="<?php echo esc_attr( get_option( 'pmpro_gateway_email' ) ); ?>" class="regular-text code" />
@@ -167,10 +167,10 @@
 							</tr>
 							<tr class="gateway gateway_paypalwpp gateway_paypalexpress gateway_paypalstandard">
 								<th scope="row" valign="top">
-									<label><?php esc_html_e('IPN Handler URL', 'paid-memberships-pro' );?></label>
+									<label><?php esc_html_e('IPN Handler URL', 'pmpro-legacy-gateways' );?></label>
 								</th>
 								<td>
-									<p class="description"><?php esc_html_e('To fully integrate with PayPal, be sure to set your IPN Handler URL to ', 'paid-memberships-pro' );?></p>
+									<p class="description"><?php esc_html_e('To fully integrate with PayPal, be sure to set your IPN Handler URL to ', 'pmpro-legacy-gateways' );?></p>
 									<p><code><?php echo esc_html( add_query_arg( 'action', 'ipnhandler', admin_url('admin-ajax.php') ) );?></code></p>
 								</td>
 							</tr>
@@ -248,17 +248,17 @@
 					<?php
 						printf(
 							/* translators: %s is the PayPal logo */
-							esc_html__( 'Check Out With %s', 'paid-memberships-pro' ),
+							esc_html__( 'Check Out With %s', 'pmpro-legacy-gateways' ),
 							'<span class="pmpro_btn-submit-checkout-paypal-image"></span>'
 						);
 					?>
-					<span class="screen-reader-text"><?php esc_html_e( 'PayPal', 'paid-memberships-pro' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'PayPal', 'pmpro-legacy-gateways' ); ?></span>
 				</button>
 			</span>
 
 			<span id="pmpro_submit_span" <?php if(($gateway == "paypalexpress" || $gateway == "paypalstandard") && $pmpro_requirebilling) { ?>style="display: none;"<?php } ?>>
 				<input type="hidden" name="submit-checkout" value="1" />
-				<input type="submit" id="pmpro_btn-submit" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_btn pmpro_btn-submit-checkout', 'pmpro_btn-submit-checkout' ) ); ?>" value="<?php if($pmpro_requirebilling) { esc_html_e('Submit and Check Out', 'paid-memberships-pro' ); } else { esc_html_e('Submit and Confirm', 'paid-memberships-pro' );}?>" />
+				<input type="submit" id="pmpro_btn-submit" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_btn pmpro_btn-submit-checkout', 'pmpro_btn-submit-checkout' ) ); ?>" value="<?php if($pmpro_requirebilling) { esc_html_e('Submit and Check Out', 'pmpro-legacy-gateways' ); } else { esc_html_e('Submit and Confirm', 'pmpro-legacy-gateways' );}?>" />
 			</span>
 			<?php
 
@@ -591,7 +591,7 @@
 			// PayPal profile info for if/when PayPal Express credentials happen to exist in our settings
             $nvp_args['PROFILEID'] = $order->subscription_transaction_id;
 			$nvp_args['ACTION'] = 'Cancel';
-			$nvp_args['NOTE'] = __( "User requested cancellation", "paid-memberships-pro" );
+			$nvp_args['NOTE'] = __( "User requested cancellation", "pmpro-legacy-gateways" );
 
 			// Encode the query
 			$nvpStr = http_build_query( $nvp_args );
@@ -607,7 +607,7 @@
 			{
 				$order->status = "error";
 				$order->errorcode = $this->httpParsedResponseAr['L_ERRORCODE0'];
-				$order->error = urldecode($this->httpParsedResponseAr['L_LONGMESSAGE0']) . ". " . __("Please contact the site owner or cancel your subscription from within PayPal to make sure you are not charged going forward.", 'paid-memberships-pro' );
+				$order->error = urldecode($this->httpParsedResponseAr['L_LONGMESSAGE0']) . ". " . __("Please contact the site owner or cancel your subscription from within PayPal to make sure you are not charged going forward.", 'pmpro-legacy-gateways' );
 				$order->shorterror = urldecode($this->httpParsedResponseAr['L_SHORTMESSAGE0']);
 
 				return false;

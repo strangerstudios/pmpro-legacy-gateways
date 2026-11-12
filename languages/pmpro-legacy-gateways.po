@@ -1,0 +1,876 @@
+# Copyright (C) 2026 Paid Memberships Pro
+# This file is distributed under the same license as the Paid Memberships Pro - Legacy Gateways plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Paid Memberships Pro - Legacy Gateways 1.0\n"
+"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
+"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-12T14:21:30+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: pmpro-legacy-gateways\n"
+
+#. Plugin Name of the plugin
+#: pmpro-legacy-gateways.php
+msgid "Paid Memberships Pro - Legacy Gateways"
+msgstr ""
+
+#. Description of the plugin
+#: pmpro-legacy-gateways.php
+msgid "Keeps the deprecated Authorize.net, Braintree, CyberSource, 2Checkout, PayPal Express, PayPal Standard, PayPal Website Payments Pro and PayPal Payflow Pro gateways working after they are removed from Paid Memberships Pro."
+msgstr ""
+
+#. Author of the plugin
+#: pmpro-legacy-gateways.php
+msgid "Paid Memberships Pro"
+msgstr ""
+
+#. Author URI of the plugin
+#: pmpro-legacy-gateways.php
+msgid "https://www.paidmembershipspro.com"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:72
+msgid "Authorize.net"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:124
+msgid "Authorize.net Settings"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:129
+msgid "API Login ID"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:137
+msgid "Transaction Key"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:160
+msgid "Silent Post Token"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:168
+msgid "Generate Token"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:171
+msgid "A secret token to authenticate ARB Silent Post requests. When set, the Silent Post URL below will include this token — copy the updated URL into Authorize.net. Leave empty to disable token validation (not recommended)."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:177
+msgid "Silent Post URL"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:180
+msgid "To fully integrate with Authorize.net, be sure to set your Silent Post URL to"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:183
+msgid "Save settings to get the updated Silent Post URL, then copy it into Authorize.net."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:186
+msgid "No token is set. Generate a token above to protect this endpoint."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:214
+msgid "Your browser does not support secure token generation. Please enter a token manually."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:251
+#: classes/gateways/class.pmprogateway_cybersource.php:155
+#: classes/gateways/class.pmprogateway_payflowpro.php:190
+#: classes/gateways/class.pmprogateway_paypalwpp.php:340
+msgid "Unknown error: Authorization failed."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:272
+#: classes/gateways/class.pmprogateway_authorizenet.php:277
+#: classes/gateways/class.pmprogateway_authorizenet.php:294
+#: classes/gateways/class.pmprogateway_cybersource.php:203
+#: classes/gateways/class.pmprogateway_cybersource.php:208
+#: classes/gateways/class.pmprogateway_cybersource.php:224
+#: classes/gateways/class.pmprogateway_payflowpro.php:211
+#: classes/gateways/class.pmprogateway_payflowpro.php:216
+#: classes/gateways/class.pmprogateway_paypalwpp.php:362
+msgid "Unknown error: Payment failed."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:278
+#: classes/gateways/class.pmprogateway_cybersource.php:209
+msgid "A partial payment was made that we could not void. Please contact the site owner immediately to correct this."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:1002
+#: classes/gateways/class.pmprogateway_authorizenet.php:1003
+#: classes/gateways/class.pmprogateway_authorizenet.php:1074
+#: classes/gateways/class.pmprogateway_authorizenet.php:1075
+msgid "Could not connect to Authorize.net"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:1200
+msgid "Authorize.net login credentials are not set."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:1222
+msgid "Authorize.net connection failure."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_authorizenet.php:1231
+msgid "Authorize.net error:"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:55
+#, php-format
+msgid "Attempting to load Braintree gateway: %s"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:77
+#, php-format
+msgid "The Braintree Gateway requires PHP 5.4.45 or greater. We recommend upgrading to PHP %s or greater. Ask your host to upgrade."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:91
+#, php-format
+msgid "The %s gateway depends on the %s PHP extension. Please enable it, or ask your hosting provider to enable it."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:155
+#, php-format
+msgid "Problem loading plans: %s"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:157
+msgid "Problem accessing the Braintree Gateway. Please verify your PMPro Payment Settings (Keys, etc)."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:263
+msgid "Braintree Payments"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:316
+msgid "Braintree Settings"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:321
+#: classes/gateways/class.pmprogateway_cybersource.php:94
+msgid "Merchant ID"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:329
+msgid "Public Key"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:337
+msgid "Private Key"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:345
+msgid "Client-Side Encryption Key"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:353
+msgid "Web Hook URL"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:356
+msgid "To fully integrate with Braintree, be sure to set your Web Hook URL to"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:461
+msgid "Payment Information"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:489
+msgid "Card Number"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:494
+msgid "Expiration Date"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:527
+msgid "CVV"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:535
+msgid "Discount Code"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:538
+msgid "Apply discount code"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:538
+msgid "Apply"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:597
+#: classes/gateways/class.pmprogateway_braintree.php:614
+#: classes/gateways/class.pmprogateway_braintree.php:711
+#: classes/gateways/class.pmprogateway_braintree.php:885
+#: classes/gateways/class.pmprogateway_braintree.php:982
+#: classes/gateways/class.pmprogateway_braintree.php:1009
+msgid "Payment error: Please contact the webmaster (braintree-load-error)"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:601
+msgid "Unknown error: Initial payment failed."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:684
+msgid "Error during settlement:"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:693
+msgid "Error during charge:"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:786
+#, php-format
+msgid "Failed to update customer: %s"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:798
+msgid "Failed to update customer."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:847
+msgid "Failed to create customer."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:854
+msgid "Error creating customer record with Braintree:"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:958
+#, php-format
+msgid "Error subscribing customer to plan with Braintree: %s (%s)"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:973
+#, php-format
+msgid "Failed to subscribe with Braintree: %s"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:1044
+#: classes/gateways/class.pmprogateway_braintree.php:1055
+#, php-format
+msgid "Could not find the subscription. %s"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:1062
+msgid "Could not find the subscription."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:1108
+#: classes/gateways/class.pmprogateway_braintree.php:1157
+msgid "Error getting subscription with Braintree:"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_braintree.php:1149
+msgid "Cannot access Braintree API."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:40
+msgid "CyberSource"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:84
+msgid "CyberSource Settings"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:89
+msgid "Note"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:89
+msgid "This gateway option is in beta. Some functionality may not be available. Please contact Paid Memberships Pro with any issues you run into. <strong>Please be sure to upgrade Paid Memberships Pro to the latest versions when available.</strong>"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:102
+msgid "Transaction Security Key"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:317
+#: classes/gateways/class.pmprogateway_cybersource.php:318
+#: classes/gateways/class.pmprogateway_cybersource.php:481
+#: classes/gateways/class.pmprogateway_cybersource.php:482
+#: classes/gateways/class.pmprogateway_cybersource.php:768
+#: classes/gateways/class.pmprogateway_cybersource.php:769
+msgid "Error validating credit card type. Make sure your credit card number is correct and try again."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:344
+#: classes/gateways/class.pmprogateway_cybersource.php:350
+#: classes/gateways/class.pmprogateway_cybersource.php:396
+#: classes/gateways/class.pmprogateway_cybersource.php:402
+#: classes/gateways/class.pmprogateway_cybersource.php:506
+#: classes/gateways/class.pmprogateway_cybersource.php:512
+#: classes/gateways/class.pmprogateway_cybersource.php:696
+#: classes/gateways/class.pmprogateway_cybersource.php:702
+#: classes/gateways/class.pmprogateway_cybersource.php:780
+#: classes/gateways/class.pmprogateway_cybersource.php:786
+#: classes/gateways/class.pmprogateway_cybersource.php:834
+#: classes/gateways/class.pmprogateway_cybersource.php:840
+#, php-format
+msgid "Error communicating with Cybersource: %s"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:345
+#: classes/gateways/class.pmprogateway_cybersource.php:351
+#: classes/gateways/class.pmprogateway_cybersource.php:397
+#: classes/gateways/class.pmprogateway_cybersource.php:403
+#: classes/gateways/class.pmprogateway_cybersource.php:507
+#: classes/gateways/class.pmprogateway_cybersource.php:513
+#: classes/gateways/class.pmprogateway_cybersource.php:697
+#: classes/gateways/class.pmprogateway_cybersource.php:703
+#: classes/gateways/class.pmprogateway_cybersource.php:781
+#: classes/gateways/class.pmprogateway_cybersource.php:787
+#: classes/gateways/class.pmprogateway_cybersource.php:835
+#: classes/gateways/class.pmprogateway_cybersource.php:841
+msgid "Error communicating with Cybersource."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:679
+msgid "The payment gateway doesn't support this credit/debit card type."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:864
+msgid "Successful transaction."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:865
+msgid "The request is missing one or more required fields."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:866
+msgid "One or more fields in the request contains invalid data. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:867
+msgid "Duplicate order detected."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:868
+msgid "Only partial amount was approved."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:869
+msgid "Error: General system failure."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:870
+msgid "Error: The request was received but there was a server timeout."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:871
+msgid "Error: The request was received, but a service did not finish running in time. "
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:872
+msgid "Address Verification Service (AVS) failure."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:873
+msgid "Authorization failed."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:874
+msgid "Expired card or invalid expiration date."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:875
+msgid "The card was declined."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:876
+msgid "Insufficient funds in the account."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:877
+msgid "Stolen or lost card."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:878
+msgid "Issuing bank unavailable."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:879
+msgid "Inactive card or card not authorized for card-not-present transactions."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:880
+msgid "American Express Card Identification Digits (CID) did not match."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:881
+msgid "The card has reached the credit limit. "
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:882
+msgid "Invalid card verification number."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:883
+msgid "The customer matched an entry on the processors negative file. "
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:884
+msgid "Card verification (CV) check failed."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:885
+msgid "Invalid account number."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:886
+msgid "The card type is not accepted by the payment processor."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:887
+msgid "General decline by the processor."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:888
+msgid "There is a problem with your CyberSource merchant configuration."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:889
+msgid "The requested amount exceeds the originally authorized amount."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:890
+msgid "Processor failure."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:891
+msgid "The authorization has already been reversed."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:892
+msgid "The authorization has already been captured."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:893
+msgid "The requested transaction amount must match the previous transaction amount."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:894
+msgid "The card type sent is invalid or does not correlate with the credit card number."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:895
+msgid "The referenced request id is invalid for all follow-on transactions."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:896
+msgid "The request ID is invalid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:897
+msgid "The transaction has already been settled or reversed."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:898
+msgid "The capture or credit is not voidable because the capture or credit information has already been submitted to your processor. Or, you requested a void for a type of transaction that cannot be voided."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:899
+msgid "You requested a credit for a capture that was previously voided."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:900
+msgid "Error: The request was received, but there was a timeout at the payment processor."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:901
+msgid "Stand-alone credits are not allowed with this processor."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:902
+msgid "Apartment number missing or not found. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:903
+msgid "Insufficient address information. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:904
+msgid "House/Box number not found on street. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:905
+msgid "Multiple address matches were found. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:906
+msgid "P.O. Box identifier not found or out of range.. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:907
+msgid "Route service identifier not found or out of range. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:908
+msgid "Street name not found in Postal code. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:909
+msgid "Postal code not found in database. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:910
+msgid "Unable to verify or correct address. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:911
+msgid "Multiple address matches were found (international). Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:912
+msgid "Address match not found. Check that your billing address is valid."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:913
+msgid "Unsupported character set. Verify the character set that you are using to process transactions."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:914
+msgid "Order has been rejected by Decision Manager."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:915
+msgid "Smart Authorization failed."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:916
+msgid "Your order has been refused."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:922
+msgid "Unknown error."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_cybersource.php:927
+msgid " Invalid fields:"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:43
+msgid "Payflow Pro/PayPal Pro"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:115
+msgid "Payflow Pro Settings"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:120
+msgid "Partner"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:128
+msgid "Vendor"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:136
+msgid "User"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:144
+msgid "Password"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:152
+msgid "IPN Handler"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:164
+#, php-format
+msgid "Payflow does not use IPN. To sync recurring subscriptions, please see the <a target=\"_blank\" href=\"%s\" title=\"the Payflow Recurring Orders Add On\">Payflow Recurring Orders Add On</a>."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_payflowpro.php:218
+#: classes/gateways/class.pmprogateway_paypalwpp.php:369
+msgid "A partial payment was made that we could not refund. Please contact the site owner immediately to correct this."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:72
+msgid "PayPal Express"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:85
+msgid "With PayPal, members can pay with their PayPal balance, credit/debit cards, linked bank accounts, or local payment methods. PayPal is accepted worldwide and offers multi-currency support for 200+ markets and 25+ currencies."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:164
+msgid "PayPal Settings"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:179
+#, php-format
+msgid "Note: the PayPal Standard gateway has been deprecated. Please switch to using <a href=\"%s\" target=\"_blank\">PayPal Express</a>."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:187
+#: classes/gateways/class.pmprogateway_paypalexpress.php:266
+#: classes/gateways/class.pmprogateway_paypalstandard.php:162
+#: classes/gateways/class.pmprogateway_paypalwpp.php:162
+msgid "Gateway Account Email"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:195
+#: classes/gateways/class.pmprogateway_paypalexpress.php:272
+#: classes/gateways/class.pmprogateway_paypalwpp.php:170
+#: classes/gateways/class.pmprogateway_twocheckout.php:127
+msgid "API Username"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:203
+#: classes/gateways/class.pmprogateway_paypalexpress.php:278
+#: classes/gateways/class.pmprogateway_paypalwpp.php:178
+#: classes/gateways/class.pmprogateway_twocheckout.php:136
+msgid "API Password"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:211
+#: classes/gateways/class.pmprogateway_paypalexpress.php:283
+#: classes/gateways/class.pmprogateway_paypalwpp.php:186
+msgid "API Signature"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:219
+#: classes/gateways/class.pmprogateway_paypalexpress.php:289
+#: classes/gateways/class.pmprogateway_paypalwpp.php:194
+msgid "Confirmation Step"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:223
+#: classes/gateways/class.pmprogateway_paypalexpress.php:292
+#: classes/gateways/class.pmprogateway_paypalwpp.php:198
+msgid "Require an extra confirmation after users return from PayPal."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:224
+#: classes/gateways/class.pmprogateway_paypalexpress.php:293
+#: classes/gateways/class.pmprogateway_paypalwpp.php:199
+msgid "Skip the extra confirmation after users return from PayPal."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:230
+#: classes/gateways/class.pmprogateway_paypalexpress.php:297
+#: classes/gateways/class.pmprogateway_paypalstandard.php:170
+#: classes/gateways/class.pmprogateway_paypalwpp.php:205
+msgid "IPN Handler URL"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:233
+#: classes/gateways/class.pmprogateway_paypalstandard.php:173
+#: classes/gateways/class.pmprogateway_paypalwpp.php:208
+msgid "To fully integrate with PayPal, be sure to set your IPN Handler URL to "
+msgstr ""
+
+#. translators: %s: URL to the PayPal Express gateway documentation.
+#: classes/gateways/class.pmprogateway_paypalexpress.php:254
+#, php-format
+msgid "For detailed setup instructions, please visit our %s."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:255
+msgid "PayPal Express documentation"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:262
+#: classes/gateways/class.pmprogateway_paypalstandard.php:136
+#: classes/gateways/class.pmprogateway_paypalwpp.php:154
+msgid "Settings"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:303
+msgid "You must set up this IPN (Instant Payment Notification) URL in your PayPal account to fully integrate with PayPal Express."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:304
+msgid "Read the documentation on setting up your PayPal IPN"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:479
+#: classes/gateways/class.pmprogateway_paypalexpress.php:526
+#: classes/gateways/class.pmprogateway_paypalexpress.php:596
+msgid "The PayPal Token was lost."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:483
+#: classes/gateways/class.pmprogateway_paypalexpress.php:590
+msgid "Checkout was already processed."
+msgstr ""
+
+#. translators: %s is the PayPal logo
+#: classes/gateways/class.pmprogateway_paypalexpress.php:667
+#: classes/gateways/class.pmprogateway_paypalstandard.php:251
+#: classes/gateways/class.pmprogateway_paypalwpp.php:302
+#, php-format
+msgid "Check Out With %s"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:671
+#: classes/gateways/class.pmprogateway_paypalstandard.php:255
+#: classes/gateways/class.pmprogateway_paypalwpp.php:306
+msgid "PayPal"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:677
+#: classes/gateways/class.pmprogateway_paypalstandard.php:261
+#: classes/gateways/class.pmprogateway_paypalwpp.php:313
+msgid "Submit and Check Out"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:677
+#: classes/gateways/class.pmprogateway_paypalstandard.php:261
+#: classes/gateways/class.pmprogateway_paypalwpp.php:313
+#: classes/gateways/class.pmprogateway_twocheckout.php:212
+msgid "Submit and Confirm"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:943
+msgid "There was a potential issue while setting the 'Profile Start Date' for a user's subscription at checkout. PayPal does not allow one to set a Profile Start Date further than 1 year out. Typically, this is not an issue, but sometimes a combination of custom code or add ons for PMPro (e.g. the Prorating or Auto-renewal Checkbox add ons) will try to set a Profile Start Date out past 1 year in order to respect an existing user's original expiration date before they checked out. The user's information is below. PMPro has allowed the checkout and simply restricted the Profile Start Date to 1 year out with a possible additional free Trial of up to 1 year. You should double check this information to determine if maybe the user has overpaid or otherwise needs to be addressed. If you get many of these emails, you should consider adjusting your custom code to avoid these situations."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:944
+#, php-format
+msgid "User: %1$s<br />Email: %2$s<br />Membership Level: %3$s<br />Order #: %4$s<br />Original Profile Start Date: %5$s<br />Adjusted Profile Start Date: %6$s<br />Trial Period: %7$s<br />Trial Frequency: %8$s<br />"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:946
+#, php-format
+msgid "Profile Start Date Issue Detected and Fixed at %s"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1013
+msgid "Something went wrong creating plan with PayPal; missing PROFILESTATUS."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1014
+msgid "Error creating plan with PayPal."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1053
+#: classes/gateways/class.pmprogateway_paypalstandard.php:610
+#: classes/gateways/class.pmprogateway_paypalwpp.php:750
+msgid "Please contact the site owner or cancel your subscription from within PayPal to make sure you are not charged going forward."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1113
+msgid "PayPal login credentials are not set."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1118
+msgid "Subscription transaction ID is empty."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1159
+msgid "Subscription could not be found."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1371
+msgid "This order has no payment transaction ID to refund."
+msgstr ""
+
+#. translators: %1$s is the Transaction ID. %2$s is the user display name that initiated the refund.
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1393
+#, php-format
+msgid "Admin: Order successfully refunded for transaction ID %1$s by %2$s."
+msgstr ""
+
+#. translators: %1$s is the Transaction ID. %2$s is the Gateway Error.
+#: classes/gateways/class.pmprogateway_paypalexpress.php:1409
+#, php-format
+msgid "Admin: There was a problem processing a refund for transaction ID %1$s. Gateway Error: %2$s."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalstandard.php:61
+msgid "PayPal Standard"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalstandard.php:154
+#, php-format
+msgid "Note: We do not recommend using PayPal Standard. We suggest using PayPal Express, Website Payments Pro (Legacy), or PayPal Pro (Payflow Pro). <a target=\"_blank\" href=\"%s\" title=\"More information on why can be found here\">More information on why can be found here</a>."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalstandard.php:594
+msgid "User requested cancellation"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_paypalwpp.php:58
+msgid "PayPal Website Payments Pro"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:69
+msgid "2Checkout"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:122
+msgid "2Checkout Settings"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:131
+msgid "Go to Account &raquo; User Management in 2Checkout and create a user with API Access and API Updating."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:140
+msgid "Password for the API user created."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:145
+msgid "Account Number"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:149
+msgid "Click on the profile icon in 2Checkout to find your Account Number."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:154
+msgid "Secret Word"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:158
+msgid "Go to Account &raquo; Site Management. Look under Checkout Options to find the Secret Word."
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:163
+msgid "TwoCheckout INS URL"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:166
+msgid "To fully integrate with 2Checkout, be sure to use the following for your INS URL and Approved URL"
+msgstr ""
+
+#: classes/gateways/class.pmprogateway_twocheckout.php:212
+msgid "Check Out with 2Checkout"
+msgstr ""
+
+#: includes/lib/Twocheckout/Twocheckout/TwocheckoutCharge.php:15
+msgid "Click here if you are not redirected automatically."
+msgstr ""
+
+#: includes/lib/Twocheckout/Twocheckout/TwocheckoutCharge.php:33
+msgid "Click here if the payment form does not open automatically."
+msgstr ""
+
+#: services/authnet-silent-post.php:201
+msgid "<p>A payment is being held for review within Authorize.net.</p><p>Payment Information From Authorize.net"
+msgstr ""
+
+#: services/braintree-webhook.php:382
+#, php-format
+msgid "<p>A member's Braintree subscription has expired at your site. This typically happens if you've set up billing limits on your levels.</p><p>We have not removed the user's membership level.</p><p>You can view details on this user here: %s</p>"
+msgstr ""
+
+#: services/braintree-webhook.php:384
+#, php-format
+msgid "A member's Braintree subscription has expired at %s"
+msgstr ""

@@ -55,7 +55,7 @@
 		static function pmpro_gateways($gateways)
 		{
 			if(empty($gateways['paypalwpp']))
-				$gateways['paypalwpp'] = __('PayPal Website Payments Pro', 'paid-memberships-pro' );
+				$gateways['paypalwpp'] = __('PayPal Website Payments Pro', 'pmpro-legacy-gateways' );
 
 			return $gateways;
 		}
@@ -151,7 +151,7 @@
 				<div class="pmpro_section_toggle">
 					<button class="pmpro_section-toggle-button" type="button" aria-expanded="true">
 						<span class="dashicons dashicons-arrow-up-alt2"></span>
-						<?php esc_html_e( 'Settings', 'paid-memberships-pro' ); ?>
+						<?php esc_html_e( 'Settings', 'pmpro-legacy-gateways' ); ?>
 					</button>
 				</div>
 				<div class="pmpro_section_inside">
@@ -159,7 +159,7 @@
 						<tbody>
 							<tr class="gateway gateway_paypalwpp gateway_paypalexpress gateway_paypalstandard">
 								<th scope="row" valign="top">
-									<label for="gateway_email"><?php esc_html_e('Gateway Account Email', 'paid-memberships-pro' );?></label>
+									<label for="gateway_email"><?php esc_html_e('Gateway Account Email', 'pmpro-legacy-gateways' );?></label>
 								</th>
 								<td>
 									<input type="text" id="gateway_email" name="gateway_email" value="<?php echo esc_attr( get_option( 'pmpro_gateway_email' ) ); ?>" class="regular-text code" />
@@ -167,7 +167,7 @@
 							</tr>
 							<tr class="gateway gateway_paypalwpp gateway_paypalexpress">
 								<th scope="row" valign="top">
-									<label for="apiusername"><?php esc_html_e('API Username', 'paid-memberships-pro' );?></label>
+									<label for="apiusername"><?php esc_html_e('API Username', 'pmpro-legacy-gateways' );?></label>
 								</th>
 								<td>
 									<input type="text" id="apiusername" name="apiusername" value="<?php echo esc_attr( get_option( 'pmpro_apiusername' ) ); ?>" class="regular-text code" />
@@ -175,7 +175,7 @@
 							</tr>
 							<tr class="gateway gateway_paypalwpp gateway_paypalexpress">
 								<th scope="row" valign="top">
-									<label for="apipassword"><?php esc_html_e('API Password', 'paid-memberships-pro' );?></label>
+									<label for="apipassword"><?php esc_html_e('API Password', 'pmpro-legacy-gateways' );?></label>
 								</th>
 								<td>
 									<input type="text" id="apipassword" name="apipassword" value="<?php echo esc_attr( get_option( 'pmpro_apipassword' ) ); ?>" autocomplete="off" class="regular-text code pmpro-admin-secure-key" />
@@ -183,7 +183,7 @@
 							</tr>
 							<tr class="gateway gateway_paypalwpp gateway_paypalexpress">
 								<th scope="row" valign="top">
-									<label for="apisignature"><?php esc_html_e('API Signature', 'paid-memberships-pro' );?></label>
+									<label for="apisignature"><?php esc_html_e('API Signature', 'pmpro-legacy-gateways' );?></label>
 								</th>
 								<td>
 									<input type="text" id="apisignature" name="apisignature" value="<?php echo esc_attr( get_option( 'pmpro_apisignature' ) ); ?>" class="regular-text code" />
@@ -191,21 +191,21 @@
 							</tr>
 							<tr class="gateway gateway_paypalwpp gateway_paypalexpress">
 								<th scope="row" valign="top">
-									<label for="paypalexpress_skip_confirmation"><?php esc_html_e('Confirmation Step', 'paid-memberships-pro' );?></label>
+									<label for="paypalexpress_skip_confirmation"><?php esc_html_e('Confirmation Step', 'pmpro-legacy-gateways' );?></label>
 								</th>
 								<td>
 									<select id="paypalexpress_skip_confirmation" name="paypalexpress_skip_confirmation">
-										<option value="0" <?php selected( get_option('pmpro_paypalexpress_skip_confirmation'), 0 );?>><?php esc_html_e( 'Require an extra confirmation after users return from PayPal.', 'paid-memberships-pro' ) ?></option>
-										<option value="1" <?php selected( get_option('pmpro_paypalexpress_skip_confirmation'), 1 );?>><?php esc_html_e( 'Skip the extra confirmation after users return from PayPal.', 'paid-memberships-pro' ) ?></option>
+										<option value="0" <?php selected( get_option('pmpro_paypalexpress_skip_confirmation'), 0 );?>><?php esc_html_e( 'Require an extra confirmation after users return from PayPal.', 'pmpro-legacy-gateways' ) ?></option>
+										<option value="1" <?php selected( get_option('pmpro_paypalexpress_skip_confirmation'), 1 );?>><?php esc_html_e( 'Skip the extra confirmation after users return from PayPal.', 'pmpro-legacy-gateways' ) ?></option>
 									</select>
 								</td>
 							</tr>
 							<tr class="gateway gateway_paypalwpp gateway_paypalexpress gateway_paypalstandard">
 								<th scope="row" valign="top">
-									<label><?php esc_html_e('IPN Handler URL', 'paid-memberships-pro' );?></label>
+									<label><?php esc_html_e('IPN Handler URL', 'pmpro-legacy-gateways' );?></label>
 								</th>
 								<td>
-									<p class="description"><?php esc_html_e('To fully integrate with PayPal, be sure to set your IPN Handler URL to ', 'paid-memberships-pro' );?></p>
+									<p class="description"><?php esc_html_e('To fully integrate with PayPal, be sure to set your IPN Handler URL to ', 'pmpro-legacy-gateways' );?></p>
 									<p><code><?php echo esc_html( add_query_arg( 'action', 'ipnhandler', admin_url('admin-ajax.php') ) );?></code></p>
 								</td>
 							</tr>
@@ -299,18 +299,18 @@
 					<?php
 						printf(
 							/* translators: %s is the PayPal logo */
-							esc_html__( 'Check Out With %s', 'paid-memberships-pro' ),
+							esc_html__( 'Check Out With %s', 'pmpro-legacy-gateways' ),
 							'<span class="pmpro_btn-submit-checkout-paypal-image"></span>'
 						);
 					?>
-					<span class="screen-reader-text"><?php esc_html_e( 'PayPal', 'paid-memberships-pro' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'PayPal', 'pmpro-legacy-gateways' ); ?></span>
 				</button>
 			</span>
 			<?php } ?>
 
 			<span id="pmpro_submit_span" <?php if(($gateway == "paypalexpress" || $gateway == "paypalstandard") && $pmpro_requirebilling) { ?>style="display: none;"<?php } ?>>
 				<input type="hidden" name="submit-checkout" value="1" />
-				<input type="submit" id="pmpro_btn-submit" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_btn pmpro_btn-submit-checkout', 'pmpro_btn-submit-checkout' ) ); ?>" value="<?php if($pmpro_requirebilling) { esc_html_e('Submit and Check Out', 'paid-memberships-pro' ); } else { esc_html_e('Submit and Confirm', 'paid-memberships-pro' );}?>" />
+				<input type="submit" id="pmpro_btn-submit" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_btn pmpro_btn-submit-checkout', 'pmpro_btn-submit-checkout' ) ); ?>" value="<?php if($pmpro_requirebilling) { esc_html_e('Submit and Check Out', 'pmpro-legacy-gateways' ); } else { esc_html_e('Submit and Confirm', 'pmpro-legacy-gateways' );}?>" />
 			</span>
 			<?php
 
@@ -337,7 +337,7 @@
 				else
 				{
 					if(empty($order->error))
-						$order->error = __("Unknown error: Authorization failed.", 'paid-memberships-pro' );
+						$order->error = __("Unknown error: Authorization failed.", 'pmpro-legacy-gateways' );
 					return false;
 				}
 			}
@@ -359,14 +359,14 @@
 							if($this->refund($order, $order->payment_transaction_id))
 							{
 								if(empty($order->error))
-									$order->error = __("Unknown error: Payment failed.", 'paid-memberships-pro' );
+									$order->error = __("Unknown error: Payment failed.", 'pmpro-legacy-gateways' );
 							}
 							else
 							{
 								if(empty($order->error))
 									$order->error = "Unknown error: Payment failed.";
 
-								$order->error .= " " . __("A partial payment was made that we could not refund. Please contact the site owner immediately to correct this.", 'paid-memberships-pro' );
+								$order->error .= " " . __("A partial payment was made that we could not refund. Please contact the site owner immediately to correct this.", 'pmpro-legacy-gateways' );
 							}
 
 							return false;
@@ -747,7 +747,7 @@
 			} else {
 				$order->status = "error";
 				$order->errorcode = $this->httpParsedResponseAr['L_ERRORCODE0'];
-				$order->error = urldecode($this->httpParsedResponseAr['L_LONGMESSAGE0']) . ". " . __("Please contact the site owner or cancel your subscription from within PayPal to make sure you are not charged going forward.", 'paid-memberships-pro' );
+				$order->error = urldecode($this->httpParsedResponseAr['L_LONGMESSAGE0']) . ". " . __("Please contact the site owner or cancel your subscription from within PayPal to make sure you are not charged going forward.", 'pmpro-legacy-gateways' );
 				$order->shorterror = urldecode($this->httpParsedResponseAr['L_SHORTMESSAGE0']);
 
 				return false;

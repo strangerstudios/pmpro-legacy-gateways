@@ -88,6 +88,16 @@ function pmpro_legacy_gateways_load() {
 add_action( 'plugins_loaded', 'pmpro_legacy_gateways_load', 1 );
 
 /**
+ * Load the languages folder for translations.
+ *
+ * @since 1.0
+ */
+function pmpro_legacy_gateways_load_textdomain() {
+	load_plugin_textdomain( 'pmpro-legacy-gateways', false, basename( dirname( __FILE__ ) ) . '/languages' );
+}
+add_action( 'plugins_loaded', 'pmpro_legacy_gateways_load_textdomain' );
+
+/**
  * Run the gateway service for the current admin AJAX action.
  *
  * @since 1.0
