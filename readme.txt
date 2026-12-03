@@ -45,5 +45,5 @@ PayPal is retiring the NVP/SOAP API that PayPal Express, PayPal Website Payments
 Please post it in the issues section of GitHub and we'll fix it as soon as we can. Thanks for helping. https://github.com/strangerstudios/pmpro-legacy-gateways/issues
 
 == Changelog ==
-= 1.0 =
+= 1.0 - 2026-12-03 =
 * Initial release with the Authorize.net, Braintree, CyberSource, 2Checkout, PayPal Express, PayPal Standard, PayPal Website Payments Pro and PayPal Payflow Pro gateways from Paid Memberships Pro 3.9.1.
