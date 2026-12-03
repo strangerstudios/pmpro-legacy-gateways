@@ -38,7 +38,7 @@ The plugin holds copies of the gateway classes, their libraries, their IPN/Silen
 
 - File paths: each copy loads the base `PMProGateway` class from core and its own libraries, handlers and JS from this plugin.
 - The text domain is `pmpro-legacy-gateways`.
-- The CyberSource error message fix from core [#3958](https://github.com/strangerstudios/paid-memberships-pro/pull/3958) is included.
+- The CyberSource error message fix from core [#3958](https://github.com/strangerstudios/paid-memberships-pro/pull/3958) and the Braintree subscription error fix from core [#3982](https://github.com/strangerstudios/paid-memberships-pro/pull/3982) are included.
 
 On `plugins_loaded`, the plugin:
 
