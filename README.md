@@ -1,3 +1,5 @@
+![](pmpro-legacy-gateways-banner.png)
+
 # Paid Memberships Pro - Legacy Gateways #
 [comment]: # (Generate badges from shields.io, only works for .org plugins to get other stats etc. We'd have to create our own endpoints for Premium plugins)
 
@@ -5,6 +7,8 @@
 
 ### Welcome to the Paid Memberships Pro - Legacy Gateways GitHub Repository
 Keeps the deprecated Authorize.net, Braintree, CyberSource, 2Checkout, PayPal Express, PayPal Standard, PayPal Website Payments Pro and PayPal Payflow Pro gateways working after they are removed from Paid Memberships Pro in version 4.0.
+
+Read the [Legacy Gateways Add On page](https://www.paidmembershipspro.com/add-ons/pmpro-legacy-gateways/) for who needs it and how it works.
 
 ## Installation ##
 
