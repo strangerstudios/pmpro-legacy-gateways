@@ -2,9 +2,9 @@
 Contributors: strangerstudios, paidmembershipspro
 Tags: pmpro, paid memberships pro, gateways, paypal, authorize.net
 Requires at least: 5.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,5 +45,8 @@ PayPal is retiring the NVP/SOAP API that PayPal Express, PayPal Website Payments
 Please post it in the issues section of GitHub and we'll fix it as soon as we can. Thanks for helping. https://github.com/strangerstudios/pmpro-legacy-gateways/issues
 
 == Changelog ==
+= 1.0.1 - 2026-12-08 =
+* SECURITY: PayPal Standard checkouts now wait for PayPal to report the payment as completed before giving the membership, so pending payments such as eChecks no longer give access before the money clears. Reported by Yuli Heriyanto. #2 (@dparker1005)
+
 = 1.0 - 2026-12-03 =
 * Initial release with the Authorize.net, Braintree, CyberSource, 2Checkout, PayPal Express, PayPal Standard, PayPal Website Payments Pro and PayPal Payflow Pro gateways from Paid Memberships Pro 3.9.1.

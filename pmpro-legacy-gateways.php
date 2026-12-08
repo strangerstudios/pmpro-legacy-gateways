@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Paid Memberships Pro - Legacy Gateways
  * Description: Keeps the deprecated Authorize.net, Braintree, CyberSource, 2Checkout, PayPal Express, PayPal Standard, PayPal Website Payments Pro and PayPal Payflow Pro gateways working after they are removed from Paid Memberships Pro.
- * Version: 1.0
+ * Version: 1.0.1
  * Author: Paid Memberships Pro
  * Author URI: https://www.paidmembershipspro.com
  * Text Domain: pmpro-legacy-gateways
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMPRO_LEGACY_GATEWAYS_VERSION', '1.0' );
+define( 'PMPRO_LEGACY_GATEWAYS_VERSION', '1.0.1' );
 define( 'PMPRO_LEGACY_GATEWAYS_DIR', dirname( __FILE__ ) );
 define( 'PMPRO_LEGACY_GATEWAYS_BASE_FILE', __FILE__ );
 
