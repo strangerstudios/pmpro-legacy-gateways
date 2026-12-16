@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T18:06:24+00:00\n"
-"Project-Id-Version: Paid Memberships Pro - Legacy Gateways 1.0.2\n"
+"POT-Creation-Date: 2026-12-16T19:59:12+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Legacy Gateways 1.0.3\n"
 "Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-legacy-gateways\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -618,7 +618,7 @@ msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:187
 #: classes/gateways/class.pmprogateway_paypalexpress.php:266
-#: classes/gateways/class.pmprogateway_paypalstandard.php:162
+#: classes/gateways/class.pmprogateway_paypalstandard.php:164
 #: classes/gateways/class.pmprogateway_paypalwpp.php:162
 msgid "Gateway Account Email"
 msgstr ""
@@ -626,14 +626,14 @@ msgstr ""
 #: classes/gateways/class.pmprogateway_paypalexpress.php:195
 #: classes/gateways/class.pmprogateway_paypalexpress.php:272
 #: classes/gateways/class.pmprogateway_paypalwpp.php:170
-#: classes/gateways/class.pmprogateway_twocheckout.php:127
+#: classes/gateways/class.pmprogateway_twocheckout.php:129
 msgid "API Username"
 msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:203
 #: classes/gateways/class.pmprogateway_paypalexpress.php:278
 #: classes/gateways/class.pmprogateway_paypalwpp.php:178
-#: classes/gateways/class.pmprogateway_twocheckout.php:136
+#: classes/gateways/class.pmprogateway_twocheckout.php:138
 msgid "API Password"
 msgstr ""
 
@@ -663,13 +663,13 @@ msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:230
 #: classes/gateways/class.pmprogateway_paypalexpress.php:297
-#: classes/gateways/class.pmprogateway_paypalstandard.php:170
+#: classes/gateways/class.pmprogateway_paypalstandard.php:172
 #: classes/gateways/class.pmprogateway_paypalwpp.php:205
 msgid "IPN Handler URL"
 msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:233
-#: classes/gateways/class.pmprogateway_paypalstandard.php:173
+#: classes/gateways/class.pmprogateway_paypalstandard.php:175
 #: classes/gateways/class.pmprogateway_paypalwpp.php:208
 msgid "To fully integrate with PayPal, be sure to set your IPN Handler URL to "
 msgstr ""
@@ -685,7 +685,7 @@ msgid "PayPal Express documentation"
 msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:262
-#: classes/gateways/class.pmprogateway_paypalstandard.php:136
+#: classes/gateways/class.pmprogateway_paypalstandard.php:138
 #: classes/gateways/class.pmprogateway_paypalwpp.php:154
 msgid "Settings"
 msgstr ""
@@ -711,28 +711,28 @@ msgstr ""
 
 #. translators: %s is the PayPal logo
 #: classes/gateways/class.pmprogateway_paypalexpress.php:667
-#: classes/gateways/class.pmprogateway_paypalstandard.php:251
+#: classes/gateways/class.pmprogateway_paypalstandard.php:253
 #: classes/gateways/class.pmprogateway_paypalwpp.php:302
 #, php-format
 msgid "Check Out With %s"
 msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:671
-#: classes/gateways/class.pmprogateway_paypalstandard.php:255
+#: classes/gateways/class.pmprogateway_paypalstandard.php:257
 #: classes/gateways/class.pmprogateway_paypalwpp.php:306
 msgid "PayPal"
 msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:677
-#: classes/gateways/class.pmprogateway_paypalstandard.php:261
+#: classes/gateways/class.pmprogateway_paypalstandard.php:263
 #: classes/gateways/class.pmprogateway_paypalwpp.php:313
 msgid "Submit and Check Out"
 msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:677
-#: classes/gateways/class.pmprogateway_paypalstandard.php:261
+#: classes/gateways/class.pmprogateway_paypalstandard.php:263
 #: classes/gateways/class.pmprogateway_paypalwpp.php:313
-#: classes/gateways/class.pmprogateway_twocheckout.php:212
+#: classes/gateways/class.pmprogateway_twocheckout.php:214
 msgid "Submit and Confirm"
 msgstr ""
 
@@ -759,7 +759,7 @@ msgid "Error creating plan with PayPal."
 msgstr ""
 
 #: classes/gateways/class.pmprogateway_paypalexpress.php:1053
-#: classes/gateways/class.pmprogateway_paypalstandard.php:610
+#: classes/gateways/class.pmprogateway_paypalstandard.php:612
 #: classes/gateways/class.pmprogateway_paypalwpp.php:750
 msgid "Please contact the site owner or cancel your subscription from within PayPal to make sure you are not charged going forward."
 msgstr ""
@@ -792,16 +792,16 @@ msgstr ""
 msgid "Admin: There was a problem processing a refund for transaction ID %1$s. Gateway Error: %2$s."
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_paypalstandard.php:61
+#: classes/gateways/class.pmprogateway_paypalstandard.php:63
 msgid "PayPal Standard"
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_paypalstandard.php:154
+#: classes/gateways/class.pmprogateway_paypalstandard.php:156
 #, php-format
 msgid "Note: We do not recommend using PayPal Standard. We suggest using PayPal Express, Website Payments Pro (Legacy), or PayPal Pro (Payflow Pro). <a target=\"_blank\" href=\"%s\" title=\"More information on why can be found here\">More information on why can be found here</a>."
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_paypalstandard.php:594
+#: classes/gateways/class.pmprogateway_paypalstandard.php:596
 msgid "User requested cancellation"
 msgstr ""
 
@@ -809,47 +809,47 @@ msgstr ""
 msgid "PayPal Website Payments Pro"
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:69
+#: classes/gateways/class.pmprogateway_twocheckout.php:71
 msgid "2Checkout"
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:122
+#: classes/gateways/class.pmprogateway_twocheckout.php:124
 msgid "2Checkout Settings"
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:131
+#: classes/gateways/class.pmprogateway_twocheckout.php:133
 msgid "Go to Account &raquo; User Management in 2Checkout and create a user with API Access and API Updating."
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:140
+#: classes/gateways/class.pmprogateway_twocheckout.php:142
 msgid "Password for the API user created."
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:145
+#: classes/gateways/class.pmprogateway_twocheckout.php:147
 msgid "Account Number"
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:149
+#: classes/gateways/class.pmprogateway_twocheckout.php:151
 msgid "Click on the profile icon in 2Checkout to find your Account Number."
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:154
+#: classes/gateways/class.pmprogateway_twocheckout.php:156
 msgid "Secret Word"
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:158
+#: classes/gateways/class.pmprogateway_twocheckout.php:160
 msgid "Go to Account &raquo; Site Management. Look under Checkout Options to find the Secret Word."
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:163
+#: classes/gateways/class.pmprogateway_twocheckout.php:165
 msgid "TwoCheckout INS URL"
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:166
+#: classes/gateways/class.pmprogateway_twocheckout.php:168
 msgid "To fully integrate with 2Checkout, be sure to use the following for your INS URL and Approved URL"
 msgstr ""
 
-#: classes/gateways/class.pmprogateway_twocheckout.php:212
+#: classes/gateways/class.pmprogateway_twocheckout.php:214
 msgid "Check Out with 2Checkout"
 msgstr ""
 
