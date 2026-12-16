@@ -4,7 +4,7 @@ Tags: pmpro, paid memberships pro, gateways, paypal, authorize.net
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,11 @@ PayPal is retiring the NVP/SOAP API that PayPal Express, PayPal Website Payments
 Please post it in the issues section of GitHub and we'll fix it as soon as we can. Thanks for helping. https://github.com/strangerstudios/pmpro-legacy-gateways/issues
 
 == Changelog ==
+= 1.0.3 - 2026-12-16 =
+* SECURITY: PayPal Standard and 2Checkout orders are now always sent offsite to be paid. #9 (@dparker1005)
+* SECURITY: Fixed 2Checkout payment notifications completing a checkout when they reported a lower amount or a different currency than the order. #7 (@dparker1005)
+* BUG FIX: Fixed PayPal Standard completing a checkout again when PayPal sent the same payment notification more than once, which changed the membership again and re-sent the checkout emails. #6 (@dparker1005)
+
 = 1.0.2 - 2026-12-09 =
 * SECURITY: PayPal Standard checkouts are now only completed when the payment was made in the site's currency. #4 (@dparker1005, @kta1kri)
 * SECURITY: A 2Checkout return now only completes the order it was paid for. Returns and notifications are refused when the sale was already used for another order or the order is not a 2Checkout order, and returns are also refused when the amount paid is less than the order total. #5 (@dparker1005, @kta1kri)
